@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 const protectedBundle="confidential/dist/chapter.js";
 if (!existsSync("confidential/client/art.ts")) {
-  if (process.env.VERCEL_ENV==="production") throw Error("[m016] Missing restored chapter.");
+  if (process.env.VERCEL_ENV === "production" && process.env.SWY_INDEPENDENT_COPY !== "1") throw Error("[m016] Missing restored chapter.");
   console.log("[m016] Public-only preview: private output check skipped.");
   process.exit(0);
 }

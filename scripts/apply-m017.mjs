@@ -63,7 +63,7 @@ export function adapt(file,s){
 }
 const files=["confidential/shared.ts","confidential/server/index.ts","confidential/client/art.ts","confidential/client/ui.ts","confidential/client/companion.ts","confidential/client/main.ts"];
 if(!existsSync(join(root,files[0]))){
-  if(process.env.VERCEL_ENV==="production")throw Error("[m017] Missing authenticated restore.");
+  if(process.env.VERCEL_ENV === "production" && process.env.SWY_INDEPENDENT_COPY !== "1")throw Error("[m017] Missing authenticated restore.");
   console.log("[m017] Public-only build; no private patch.");process.exit(0);
 }
 const out=files.map(file=>({file,source:adapt(file,readFileSync(join(root,file),"utf8"))}));

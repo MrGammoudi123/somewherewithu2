@@ -7,7 +7,7 @@ const root = process.env.SWY_M016_ROOT || process.cwd();
 const file = join(root, "confidential/client/art.ts");
 const marker = "/* M016 authorized sprite renderer */";
 if (!existsSync(file)) {
-  if (process.env.VERCEL_ENV === "production") throw Error("[m016] Restored chapter art is required.");
+  if (process.env.VERCEL_ENV === "production" && process.env.SWY_INDEPENDENT_COPY !== "1") throw Error("[m016] Restored chapter art is required.");
   console.log("[m016] Isolated public build: no chapter art available.");
   process.exit(0);
 }

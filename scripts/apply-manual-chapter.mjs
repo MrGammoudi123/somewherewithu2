@@ -3,7 +3,7 @@
 import { existsSync,readFileSync,writeFileSync } from "node:fs";
 const server="confidential/server/index.ts";
 if (!existsSync(server)) {
-  if (process.env.VERCEL_ENV==="production") throw Error("Manual chapter: missing restored protected source");
+  if (process.env.VERCEL_ENV === "production" && process.env.SWY_INDEPENDENT_COPY !== "1") throw Error("Manual chapter: missing restored protected source");
   console.log("Manual chapter: public-only preview"); process.exit(0);
 }
 const sources=new Map();

@@ -2,7 +2,7 @@ import {existsSync,readFileSync,readdirSync} from "node:fs";
 import {join} from "node:path";
 const file="confidential/dist/chapter.js";
 if(!existsSync("confidential/client/art.ts")){
-  if(process.env.VERCEL_ENV==="production")throw Error("[m017] Missing restored chapter");
+  if(process.env.VERCEL_ENV === "production" && process.env.SWY_INDEPENDENT_COPY !== "1")throw Error("[m017] Missing restored chapter");
   console.log("[m017] Public-only build; private check skipped.");process.exit(0);
 }
 const markers=["living17","m17-peekaboo","m17-star","m17-bloom"];

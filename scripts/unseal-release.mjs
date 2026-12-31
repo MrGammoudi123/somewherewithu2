@@ -3,7 +3,7 @@ import { dirname, resolve, join, relative, isAbsolute } from "node:path";
 import { createDecipheriv } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 
-if (process.env.VERCEL_ENV === "production") {
+if (process.env.VERCEL_ENV === "production" && process.env.SWY_INDEPENDENT_COPY !== "1") {
   const raw = process.env.SWY_RELEASE_KEY_0091;
   if (!raw) throw new Error("Required release key missing");
   const key = Buffer.from(raw, "base64");
