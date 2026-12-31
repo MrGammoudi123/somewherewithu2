@@ -1,0 +1,164 @@
+/* Scoped to the bedroom so nothing in the existing game's stylesheet is touched. */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  background: radial-gradient(120% 90% at 50% 35%, #2b2154 0%, #14102c 70%);
+  color: #fff3e0;
+  font-family: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  touch-action: manipulation;
+  user-select: none;
+  animation: arrive 0.45s ease-out;
+}
+.embedded {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  height: 100%;
+}
+@keyframes arrive {
+  from { opacity: 0; }
+}
+.root button {
+  min-height: 44px;
+  cursor: pointer;
+  border: 2px solid #1b1534;
+  background: #4a3d80;
+  box-shadow: inset 0 2px 0 #6b57a0, 0 2px 0 #0d0a20;
+  color: inherit;
+  font: 700 13px/1.15 "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  padding: 4px 10px;
+}
+.root button:hover:not(:disabled) { background: #5d4d9c; }
+.root button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 2px 0 #6b57a0; }
+.root button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 1px; }
+.root button:disabled { opacity: 0.42; cursor: default; }
+
+.root header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+.root header strong {
+  font: 400 26px/1 "Jersey 15", ui-rounded, system-ui, sans-serif;
+  color: #ffc4da;
+}
+.here,
+.away {
+  margin-right: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: #9ef0b8;
+}
+.away { color: #b9b0d8; }
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.box { position: relative; box-shadow: 0 0 0 3px #1b1534, 0 10px 40px #0007; }
+.box canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.bubble {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  width: max-content;
+  max-width: min(58%, 260px);
+  border: 2px solid #4a3270;
+  background: #fff8e4;
+  color: #3a2a55;
+  font-size: clamp(11px, 3.2vw, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  padding: 4px 8px;
+  pointer-events: none;
+  box-shadow: 0 2px 0 #0005;
+}
+.bubble[data-who="guest"] { background: #ffeef4; }
+.bubble[hidden] { display: none; }
+.private {
+  position: absolute;
+  inset: 62% 0 auto;
+  text-align: center;
+  font: 400 clamp(18px, 5vw, 28px) "Jersey 15", ui-rounded, system-ui, sans-serif;
+  color: #ffc4da;
+  animation: arrive 1.2s ease-out;
+  pointer-events: none;
+}
+.toast {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  background: #28204b;
+  border: 2px solid #6b57a0;
+  padding: 6px 10px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.root footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 6px 8px 10px;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #ffc4da;
+  background: #3a2c68;
+  padding: 6px 8px;
+}
+.card p { margin-right: auto; font-size: 13px; }
+.root .card button.yes { background: #c94f7b; box-shadow: inset 0 2px 0 #e37ba0, 0 2px 0 #0d0a20; }
+.root footer nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.root footer nav button { min-width: 0; padding: 4px 1px; min-height: 36px; background: #2a2250; box-shadow: none; }
+.root footer nav button[aria-current="true"] { background: #d99a45; color: #2a1a0c; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 46px;
+  gap: 4px;
+  min-height: 96px;
+  align-content: start;
+}
+.grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.grid small { font-size: 10px; font-weight: 600; color: #ffd27a; }
+.root .grid button.on { background: #c94f7b; box-shadow: inset 0 2px 0 #e37ba0, 0 2px 0 #0d0a20; }
+
+/* phones held sideways: the room on the left, the choices on the right */
+@media (orientation: landscape) and (max-height: 540px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .root header { grid-column: 1 / -1; }
+  .root footer { overflow-y: auto; min-height: 0; }
+  .root .grid { grid-template-columns: repeat(2, 1fr); }
+  .root .card { flex-wrap: wrap; }
+}

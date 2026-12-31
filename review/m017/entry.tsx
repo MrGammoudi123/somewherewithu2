@@ -1,0 +1,13 @@
+import {createRoot} from "react-dom/client";
+import GameView,{type Info} from "@/components/GameView";
+import {DEMO} from "@/lib/demo-request";
+import {nearestFree} from "@/game/rooms";
+import "@fontsource/jersey-15/latin-400.css";
+import "@fontsource-variable/nunito/index.css";
+import "./review.css";
+const store=sessionStorage;
+const role=store.m17role==="host"?"host":"guest",mate=role==="guest"?"host":"guest";
+const saved=JSON.parse(store.m17position||"null");
+const position=nearestFree(saved||{x:454,y:128});
+const info:Info={me:{id:role==="host"?1:2,role,onboarded:true,...DEMO[role]},partner:{role:mate,...DEMO[mate]},position:{...position,dir:"down"},relationship:{startDate:"2025-01-15",serverNow:Date.now(),sample:true}};
+createRoot(document.getElementById("root")!).render(<GameView info={info} onLogout={()=>location.reload()} onEditLook={()=>document.getElementById("tools")?.click()}/>);

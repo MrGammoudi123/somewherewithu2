@@ -1,0 +1,38 @@
+{
+  "name": "nextjs-postgresql-template",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/unseal-release.mjs && node scripts/apply-m010.mjs && node scripts/apply-m013.mjs && node scripts/apply-m016.mjs && node scripts/apply-m017.mjs && node scripts/apply-m018.mjs && node scripts/apply-manual.mjs && node scripts/apply-manual-chapter.mjs && next build && node scripts/verify-m016.mjs && node scripts/verify-m017.mjs",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/jersey-15": "^5.3.1",
+    "@netlify/database": "^2.0.6",
+    "dotenv": "17.3.1",
+    "drizzle-orm": "0.45.2",
+    "esbuild": "^0.28.2",
+    "next": "16.4.6",
+    "pg": "8.20.0",
+    "phaser": "^4.3.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "vitest": "^5.1.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.6",
+    "postcss": "8.5.23",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3"
+  }
+}

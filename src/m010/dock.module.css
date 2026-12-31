@@ -1,0 +1,25 @@
+.dock {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 62px);
+  right: 10px;
+  z-index: 40;
+}
+.dock button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 44px;
+  justify-content: center;
+  padding: 4px 16px;
+  cursor: pointer;
+  border: 2px solid #1b1534;
+  background: #c94f7b;
+  box-shadow: inset 0 2px 0 #e37ba0, 0 3px 0 #0d0a20;
+  color: #fff3e0;
+  font: 400 21px/1 "Jersey 15", ui-rounded, system-ui, sans-serif;
+}
+.dock button:active { transform: translateY(2px); }
+.dock small {
+  font: 700 11px/1.3 "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  color: #ffe9b0;
+}

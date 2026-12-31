@@ -1,0 +1,18 @@
+:root{--rail:calc(52px + env(safe-area-inset-top,0px))}
+#root .game-shell{transform:translateY(var(--rail));height:calc(var(--visible-height,100dvh) - var(--rail));--top:6px}
+#review{position:fixed;inset:0 0 auto;z-index:1000;font:700 14px 'Nunito Variable',system-ui;color:#fff4dc}
+#review .rail{height:var(--rail);padding:env(safe-area-inset-top,0px) 5px 0;background:#211936;display:flex;align-items:center;justify-content:center;gap:5px;border-bottom:2px solid #655080}
+#review button{font:inherit;background:#44335f;color:#fff4dc;border:1px solid #796390;min-height:44px;min-width:44px;border-radius:11px;padding:0 10px;cursor:pointer;touch-action:manipulation}
+#review button[aria-pressed=true],#review button.hot{background:#ffd595;color:#30213b}
+#review [hidden]{display:none!important}
+#review small{display:block;font-size:10px;letter-spacing:.1em;color:#ddc5ff;text-transform:uppercase}
+#review output{font:21px 'Jersey 15',monospace;color:#ffe1a2;line-height:18px}
+#review section{position:absolute;top:calc(100% + 4px);right:max(5px,env(safe-area-inset-right));background:#271e41fa;padding:9px;border:2px solid #9176ac;border-radius:14px;box-shadow:0 6px 20px #110a2d77;width:min(96vw,356px);max-height:calc(100dvh - var(--rail) - 12px);overflow:auto;overscroll-behavior:contain}
+#review .list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+#review .list button{padding:2px;font-size:13px}
+#review p{margin:5px 2px 8px;font-size:13px}
+#review .rail>div{margin:0 7px}
+#review #status{max-width:155px;color:#ecd4ff;font-size:12px}
+@media(max-width:610px){#review #status{display:none}#review .rail>div{margin:0 2px}#review button{padding:0 7px;font-size:13px}}
+@media(max-width:365px){#review button{font-size:12px;padding:0 4px}#review .rail{gap:3px}}
+@media(max-height:500px){#review section{width:min(96vw,460px)}#review .list{grid-template-columns:repeat(4,1fr)}}

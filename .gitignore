@@ -1,0 +1,20 @@
+node_modules
+.next
+out
+*.log
+.env
+.env.*
+!.env.example
+tsconfig.tsbuildinfo
+next-env.d.ts
+# PRIVATE CONTENT — never commit (see docs/PERSONAL_CONTENT.md)
+private/
+personal/
+*.private.*
+
+# Local Netlify folder
+.netlify
+
+# Local release packages and QA captures
+/public/*.zip
+/.qa

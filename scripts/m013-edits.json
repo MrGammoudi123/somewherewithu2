@@ -1,0 +1,248 @@
+[
+  {
+    "file": "src/app/globals.css",
+    "line": 206,
+    "before": "/* A message never sits on the countdown or its lantern button. */\n:has(.midnight-hud .panel) > .game-toast { top: auto; bottom: 11rem; }\n",
+    "after": "/* A message never sits on the countdown or its lantern button. */\n:has(.midnight-hud .panel) > .game-toast { top: auto; bottom: 11rem; }\n\n/* M013. The visual viewport shrinks independently of dvh on mobile keyboards. */\n.game-shell {\n  --top: max(8px, env(safe-area-inset-top));\n  --base: max(8px, env(safe-area-inset-bottom));\n  --left: max(8px, env(safe-area-inset-left));\n  --right: max(8px, env(safe-area-inset-right));\n  height: var(--visible-height, 100dvh);\n  container-type: size;\n}\n.game-shell :is(button, input:not([type=checkbox])) {\n  min-height: 44px !important;\n  min-width: 44px;\n}\n.game-shell :is(input,textarea) { font-size: max(16px,1rem); }\n.game-shell button:active:not(:disabled) { filter: brightness(1.18); }\n.game-shell :is(.hud-top,.hud-bottom,.dialog-shade) {\n  padding-inline: var(--left) var(--right);\n}\n.game-shell .hud-top { padding-top: var(--top); gap: 4px; }\n.game-shell .hud-bottom { padding-bottom: var(--base); }\n.game-shell nav, .game-shell .scroll, .hud-ideas, .hud-context {\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  touch-action: pan-y;\n}\n.game-shell nav { max-height: calc(100cqh - var(--top) - var(--base) - 56px); }\n.game-shell .hud-top:has(nav) { z-index: 39; }\n.game-shell .dialog-shade {\n  padding-block: var(--top) var(--base);\n  grid-template: minmax(0, 1fr) / minmax(0, 1fr);\n  z-index: 55;\n  overscroll-behavior: contain;\n}\n.dialog-shade > .panel { max-height: calc(100% - 10px); max-width: min(100% - 10px, 32rem); }\n.dialog-shade header { flex-shrink: 0; }\n.dialog-shade header button { flex: none; }\n.game-shell .hud-context:empty { display: none; }\n.game-shell .hud-context:not(:empty) { max-height: min(36cqh, 320px); padding: 4px; pointer-events: auto; }\n.game-shell .hud-ideas, .game-shell .hud-log { max-height: 22cqh; overflow-y: auto; }\n.game-shell .hud-ideas { gap: 4px; }\n.game-shell .hud-log { pointer-events: auto; }\n.game-shell .game-toast { top: auto; bottom: calc(var(--base) + 196px); z-index: 29; max-width: 80%; }\n.game-shell:has(.hud-context:not(:empty),.hud-log,.hud-ideas) .game-toast { bottom: auto; top: calc(var(--top) + 56px); left: var(--left); translate: none; max-width: 46%; }\n.game-shell .hud-chat { gap: 4px; }\n.game-shell .hud-chat input { flex: 1; }\n.game-shell .hud-row button { padding-inline: 10px; }\n.game-shell .react-tray { right: var(--right); bottom: var(--base); max-width: calc(100% - var(--left) - var(--right) - 6px); }\n@container (width < 700px) or (height < 500px) {\n  .zone-banner { padding: 4px 6px; }\n  .zone-banner p + p { display: none; }\n  .game-shell .hud-joystick > div { width: 104px; height: 104px; }\n  .game-shell .game-toast { bottom: calc(var(--base) + 170px); }\n  .game-shell .hud-top .chip { max-width: 38cqw; overflow-wrap: anywhere; }\n  .game-shell .hud-top > button { padding-inline: 5px; }\n}\n@container (height < 500px) and (width > 480px) {\n  .game-shell:not(.in-cinema) .hud-chat { position: absolute; bottom: var(--base); left: 50%; translate: -50% 0; width: min(36cqw, 330px); }\n  .game-shell:not(.in-cinema) .hud-context:not(:empty) { position: absolute; bottom: calc(var(--base) + 54px); left: 50%; translate: -50% 0; width: 42cqw; max-height: 32cqh; }\n  .game-shell .game-toast { bottom: calc(var(--base) + 62px); max-width: 35%; padding: 4px; }\n  .game-shell .midnight-hud { top: var(--top); max-width: 40cqw; }\n  .game-shell .hud-top .chip { max-width: 18cqw; }\n}\n@container (height < 450px) {\n  .game-shell:has(.hud-chat input:focus) .hud-bottom > :not(.hud-chat,.hud-ideas) { display: none; }\n  .game-shell:not(.in-cinema) .hud-chat:focus-within { position: static; translate: none; width: 100%; margin: auto; }\n  .dialog-shade > .panel { padding: 6px 10px; }\n}\n/* Override Tailwind's important compact utility sizes, including legacy shop buttons. */\n@layer base {\n  .game-shell button { min-width: 44px !important; min-height: 44px !important; }\n}\n@container (height < 500px) and (width > 480px) {\n  .game-shell:not(.in-cinema) .midnight-hud {\n    left: var(--left);\n    translate: none;\n    width: min(55cqw, 310px);\n    max-width: none;\n    z-index: 24;\n  }\n  .midnight-hud > .panel { max-width: 100%; }\n}\n\n/* Keep animated entry bounds inside the screen even on a stalled first frame. */\n.game-shell .react-tray { animation-name: tray-in; max-height: calc(100cqh - var(--base) - var(--top) - 6px); }\n@keyframes tray-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }\n.game-shell:has(.hud-top nav, .react-tray, .dialog-shade) > .hud-bottom { visibility: hidden; }\n.game-shell:has(.dialog-shade, .react-tray, .hud-top nav) > .game-toast { visibility: hidden; }\n.game-shell .hud-top > :first-child:empty { display: none; }\n.game-shell .hud-top > :last-child { margin-left: auto; }\n.game-shell .hud-top nav { padding-bottom: 8px; }\n.game-shell .hud-top nav button { padding-block: 8px; }\n.game-shell .hud-context > * { flex-shrink: 0; max-width: 100%; }\n.game-shell .hud-context { align-items: flex-start; }\n@container (height < 450px) {\n  .game-shell:has(.hud-chat input:focus) > .game-toast {\n    left: var(--left); top: calc(var(--top) + 58px); bottom: auto; translate: none;\n    max-width: 42%; padding: 4px; overflow-wrap: anywhere;\n  }\n}\n@container (height < 290px) {\n  .game-shell:has(.hud-chat input:focus) > .game-toast { visibility: hidden; }\n}\n/* Leave the reading chair and its occupant visible while greetings arrive. */\n@container (width < 600px) and (height >= 450px) {\n  .game-shell:has([data-gallery]) .game-toast {\n    left: var(--left); top: calc(var(--top) + 58px); bottom: auto;\n    translate: none; max-width: 45%; padding: 6px; overflow-wrap: anywhere;\n  }\n}\n"
+  },
+  {
+    "file": "src/components/Comfort.tsx",
+    "line": 2,
+    "before": "import { T } from \"@/i18n/tn\";\nimport { setPrefs, usePrefs, type Prefs } from \"@/lib/prefs\";\nimport Modal from \"./Modal\";\n\nexport function ComfortSettings({ onClose }: { onClose: () => void }) {\n  const prefs = usePrefs();\n  const row = (key: keyof Prefs) => (\n    <button key={key} role=\"switch\" aria-checked={prefs[key]} className=\"btn flex w-full !justify-between !min-h-12 text-left\" onClick={() => setPrefs({ [key]: !prefs[key] })}>\n",
+    "after": "import { T } from \"@/i18n/tn\";\nimport { setPrefs, usePrefs, type Prefs } from \"@/lib/prefs\";\nimport { useState } from \"react\";\nimport { graphics, selectQuality } from \"@/m010/island/lite\";\nimport Modal from \"./Modal\";\n\nexport function ComfortSettings({ onClose }: { onClose: () => void }) {\n  const prefs = usePrefs();\n  const [quality, setQuality] = useState(graphics);\n  const row = (key: keyof Prefs) => (\n    <button key={key} role=\"switch\" aria-checked={prefs[key]} className=\"btn flex w-full !justify-between !min-h-12 text-left\" onClick={() => setPrefs({ [key]: !prefs[key] })}>\n"
+  },
+  {
+    "file": "src/components/Comfort.tsx",
+    "line": 12,
+    "before": "    </button>\n  );\n  return <Modal title={T.comfort.title} icon=\"look\" onClose={onClose}><div className=\"flex flex-col gap-2\">{([\"largeText\", \"calm\", \"leftHanded\"] as const).map(row)}</div></Modal>;\n}\n\n",
+    "after": "    </button>\n  );\n  return <Modal title={T.comfort.title} icon=\"look\" onClose={onClose}><div className=\"flex flex-col gap-2\"><fieldset>\n    <legend className=\"font-bold text-[#ffe0a0]\">{T.graphics.title}</legend>\n    <div className=\"flex flex-wrap gap-1\">{([\"Low\", \"Balanced\", \"High\"] as const).map(q =>\n      <button key={q} className={`btn btn-sm flex-1 ${quality === q ? \"btn-on\" : \"\"}`} aria-pressed={quality === q} onClick={() => setQuality(selectQuality(q))}>{q}</button>)}</div>\n    <p className=\"mt-2 text-xs\">{T.graphics.hint}</p>\n  </fieldset>{([\"largeText\", \"calm\", \"leftHanded\"] as const).map(row)}</div></Modal>;\n}\n\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 1,
+    "before": "\"use client\";\nimport { gameRequest } from \"@/lib/game-request\";\nimport { useCallback, useEffect, useRef, useState, useSyncExternalStore } from \"react\";\n",
+    "after": "\"use client\";\nimport { formatDT } from \"@/lib/bookshop\";\nimport { gameRequest } from \"@/lib/game-request\";\nimport { useCallback, useEffect, useRef, useState, useSyncExternalStore } from \"react\";\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 24,
+    "before": "import Journal from \"./Journal\";\nimport { FrameCard, Surprise } from \"./Memories\";\nimport Midnight from \"./Midnight\";\nimport M012 from \"@/m012/M012\";\n",
+    "after": "import Journal from \"./Journal\";\nimport { FrameCard, Surprise } from \"./Memories\";\nimport Modal, { DialogNotice } from \"./Modal\";\nimport Midnight from \"./Midnight\";\nimport M012 from \"@/m012/M012\";\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 35,
+    "before": "  relationship?: { startDate: string; serverNow: number; sample?: boolean } | null;\n};\ntype Panel = \"comfort\" | \"relationship\" | \"journal\" | \"deck\" | \"decor\" | \"book\" | \"surprise\" | \"films\" | \"upgrades\" | \"eya-note\" | FrameId;\nconst FRAMES: readonly string[] = [\"library\", \"pizza\", \"months\"];\nconst IDLE: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };\n",
+    "after": "  relationship?: { startDate: string; serverNow: number; sample?: boolean } | null;\n};\ntype Panel = \"shop\" | \"comfort\" | \"relationship\" | \"journal\" | \"deck\" | \"decor\" | \"book\" | \"surprise\" | \"films\" | \"upgrades\" | \"eya-note\" | FrameId;\nconst FRAMES: readonly string[] = [\"library\", \"pizza\", \"months\"];\nconst IDLE: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 76,
+    "before": "    onMove(dx / R, dy / R);\n  };\n  const end = () => { active.current = null; setKnob({ x: 0, y: 0 }); onMove(0, 0); };\n  return (\n    <div ref={base} aria-label={T.joystick} className=\"chip relative h-32 w-32 touch-none select-none opacity-90\"\n      onPointerDown={(e) => { active.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); update(e); }}\n      onPointerMove={(e) => active.current === e.pointerId && update(e)} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>\n      <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" shapeRendering=\"crispEdges\" className=\"absolute inset-0 h-full w-full\"><path fill=\"#6f5aa6\" d=\"M7 1h2v1H7zM6 2h4v1H6zM7 14h2v1H7zM6 13h4v1H6zM1 7h1v2H1zM2 6h1v4H2zM14 7h1v2h-1zM13 6h1v4h-1z\" /></svg>\n",
+    "after": "    onMove(dx / R, dy / R);\n  };\n  const end = (e: React.PointerEvent) => { if (e.pointerId !== active.current) return; active.current = null; setKnob({ x: 0, y: 0 }); onMove(0, 0); };\n  return (\n    <div ref={base} aria-label={T.joystick} className=\"chip relative h-32 w-32 touch-none select-none opacity-90\"\n      onPointerDown={(e) => { if (active.current !== null) return; active.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); update(e); }}\n      onPointerMove={(e) => active.current === e.pointerId && update(e)} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>\n      <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" shapeRendering=\"crispEdges\" className=\"absolute inset-0 h-full w-full\"><path fill=\"#6f5aa6\" d=\"M7 1h2v1H7zM6 2h4v1H6zM7 14h2v1H7zM6 13h4v1H6zM1 7h1v2H1zM2 6h1v4H2zM14 7h1v2h-1zM13 6h1v4h-1z\" /></svg>\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 100,
+    "before": "  const [mate, setMate] = useState(info.partner?.name ?? T.status.partner);\n  const [log, setLog] = useState<ChatMsg[]>([]);\n  const [toast, setToast] = useState(\"\");\n  const [hud, setHud] = useState<HudState>(IDLE);\n  const [world, setWorld] = useState<WorldView>(() => viewFor(emptyWorld(), role));\n  const touch = useSyncExternalStore(noChange, isTouch, () => false);\n  const [menu, setMenu] = useState(false);\n",
+    "after": "  const [mate, setMate] = useState(info.partner?.name ?? T.status.partner);\n  const [log, setLog] = useState<ChatMsg[]>([]);\n  const [notices, setNotices] = useState<string[]>([]);\n  const toast = notices[0];\n  const [hud, setHud] = useState<HudState>(IDLE);\n  const [world, setWorld] = useState<WorldView>(() => viewFor(emptyWorld(), role));\n  const viewport = useRef<HTMLDivElement>(null);\n  useEffect(() => {\n    const view = window.visualViewport;\n    const root = viewport.current;\n    if (!view || !root) return;\n    const sync = () => {\n      if (view.scale !== 1) return;\n      root.style.setProperty(\"--visible-height\", view.height + \"px\");\n      root.style.top = view.offsetTop + \"px\";\n    };\n    sync();\n    view.addEventListener(\"resize\", sync);\n    view.addEventListener(\"scroll\", sync);\n    return () => {\n      view.removeEventListener(\"resize\", sync);\n      view.removeEventListener(\"scroll\", sync);\n    };\n  }, []);\n  const touch = useSyncExternalStore(noChange, isTouch, () => false);\n  const [menu, setMenu] = useState(false);\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 125,
+    "before": "  const prefs = usePrefs();\n  const [bare, setBare] = useState(false);\n  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);\n\n  const say = useCallback((t: string) => {\n    setToast(t);\n    if (toastTimer.current) clearTimeout(toastTimer.current);\n    toastTimer.current = setTimeout(() => setToast(\"\"), 3600);\n  }, []);\n\n  useEffect(() => {\n",
+    "after": "  const prefs = usePrefs();\n  const [bare, setBare] = useState(false);\n  const say = useCallback((t: string) => {\n    setNotices(queue => queue.includes(t) ? queue : [...queue.slice(0, 2), t]);\n  }, []);\n  useEffect(() => {\n    if (!toast || menu || tray) return;\n    const timer = setTimeout(() => setNotices(queue => queue.slice(1)), 3600);\n    return () => clearTimeout(timer);\n  }, [toast, menu, tray]);\n\n  useEffect(() => {\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 241,
+    "before": "\n  // Dialogs pause movement and shortcuts for this player only.\n  useEffect(() => { if (bridge.current) { bridge.current.uiOpen = !!panel; if (panel) bridge.current.joystick = { x: 0, y: 0 }; } }, [panel]);\n  // On a phone the reaction sheet covers the lower half: tell the camera how much.\n  useEffect(() => { const el = tray ? document.getElementById(\"reactions\") : null; if (bridge.current) bridge.current.sheet = el && el.offsetWidth > window.innerWidth * 0.8 ? el.offsetHeight : 0; }, [tray]);\n",
+    "after": "\n  // Dialogs pause movement and shortcuts for this player only.\n  useEffect(() => { if (bridge.current) { bridge.current.uiOpen = !!panel || menu; if (panel || menu) bridge.current.joystick = { x: 0, y: 0 }; } }, [panel, menu]);\n  // On a phone the reaction sheet covers the lower half: tell the camera how much.\n  useEffect(() => { const el = tray ? document.getElementById(\"reactions\") : null; if (bridge.current) bridge.current.sheet = el && el.offsetWidth > window.innerWidth * 0.8 ? el.offsetHeight : 0; }, [tray]);\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 248,
+    "before": "  useEffect(() => {\n    const onKey = (e: KeyboardEvent) => {\n      const typing = [\"INPUT\", \"TEXTAREA\"].includes((document.activeElement?.tagName ?? \"\").toUpperCase());\n      if (e.key === \"Enter\" && !typing && !bridge.current?.uiOpen && (document.activeElement?.tagName !== \"BUTTON\")) {\n",
+    "after": "  useEffect(() => {\n    const onKey = (e: KeyboardEvent) => {\n      if (e.key === \"Escape\") setMenu(false);\n      const typing = [\"INPUT\", \"TEXTAREA\"].includes((document.activeElement?.tagName ?? \"\").toUpperCase());\n      if (e.key === \"Enter\" && !typing && !bridge.current?.uiOpen && (document.activeElement?.tagName !== \"BUTTON\")) {\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 415,
+    "before": "    <div className={`fixed inset-0 overflow-hidden bg-[#14122a] ${inCinema ? \"in-cinema\" : \"\"}`} data-expanded={expanded || undefined} data-bare={bare || undefined}>\n",
+    "after": "    <DialogNotice.Provider value={toast}>\n    <div ref={viewport} className={`game-shell fixed inset-0 overflow-hidden bg-[#14122a] ${inCinema ? \"in-cinema\" : \"\"}`} data-expanded={expanded || undefined} data-bare={bare || undefined}>\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 417,
+    "before": "      {engine && <M012 bridge={engine.bridge} net={engine.net} role={role} names={names} say={say} hidden={!!panel || inCinema || tray || menu || !!hud.playing} />}\n",
+    "after": "      {engine && <M012 bridge={engine.bridge} net={engine.net} role={role} names={names} say={say} hidden={bare || !!panel || inCinema || tray || menu || !!hud.playing} />}\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 421,
+    "before": "      )}\n\n      {/* top bar */}\n      <div className=\"hud-top pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-2 pt-[max(0.5rem,env(safe-area-inset-top))]\">\n",
+    "after": "      )}\n\n      {(menu || tray) && <div className=\"absolute inset-0 z-30 touch-none bg-[#0a0d2a]/40\" onClick={() => { setMenu(false); setTray(false); }} />}\n      {/* top bar */}\n      <div className=\"hud-top pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-2 pt-[max(0.5rem,env(safe-area-inset-top))]\">\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 427,
+    "before": "        </div>\n        {inLibrary && shopView && (\n          <div className=\"hidden min-w-0 flex-1 justify-center md:flex\">\n            <BookshopHud view={shopView} role={role} net={net} say={say} onOpenUpgrades={() => setPanel(\"upgrades\")} />\n          </div>\n        )}\n        <div className=\"pointer-events-auto relative flex shrink-0 items-center gap-1\">\n",
+    "after": "        </div>\n        {inLibrary && shopView && (\n          <button className=\"btn btn-sm pointer-events-auto\" onClick={() => setPanel(\"shop\")} aria-haspopup=\"dialog\"><span className=\"grid gap-0.5 text-sm\"><span>{T.bookshop.title}</span><span className=\"text-xs text-amber-200\">{formatDT(shopView.cash)}</span></span></button>\n        )}\n        <div className=\"pointer-events-auto relative flex shrink-0 items-center gap-1\">\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 454,
+    "before": "      </div>\n\n      {inLibrary && shopView && (\n        <div className=\"pointer-events-none absolute inset-x-0 top-14 z-20 flex justify-center md:hidden\">\n          <BookshopHud view={shopView} role={role} net={net} say={say} onOpenUpgrades={() => setPanel(\"upgrades\")} />\n        </div>\n      )}\n      {toast && !inCinema && <div role=\"status\" className=\"game-toast panel rise pointer-events-none absolute left-1/2 top-[11.5rem] z-50 w-max max-w-[88vw] -translate-x-1/2 px-4 py-2 text-center text-sm font-bold\">{toast}</div>}\n\n      {/* reactions: somebody asks, I am waiting, or the other one looks sad */}\n",
+    "after": "      </div>\n\n      {panel === \"shop\" && shopView && (\n        <Modal title={T.shopTitle} onClose={() => setPanel(null)}>\n          <BookshopHud view={shopView} role={role} net={net} say={say} onOpenUpgrades={() => setPanel(\"upgrades\")} />\n        </Modal>\n      )}\n      {toast && !panel && !inCinema && <div role=\"status\" className=\"game-toast panel rise pointer-events-none absolute left-1/2 top-[11.5rem] z-50 w-max max-w-[88vw] -translate-x-1/2 px-4 py-2 text-center text-sm font-bold\">{toast}</div>}\n\n      {/* reactions: somebody asks, I am waiting, or the other one looks sad */}\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 469,
+    "before": "      {/* bottom: context, joystick, actions, chat */}\n      <div className=\"hud-bottom pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-1.5 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]\">\n        <div className={inCinema ? \"hud-context flex justify-center\" : \"flex justify-center sm:absolute sm:inset-x-0 sm:bottom-[4.1rem] lg:bottom-3\"}>{context}</div>\n        {inCinema && toast && <div role=\"status\" className=\"hud-toast chip rise mx-auto max-w-[88vw] px-3 py-1 text-center text-sm font-bold\">{toast}</div>}\n        {lines.length > 0 && !expanded && (\n          <div className=\"hud-log w-[min(78vw,21rem)] space-y-1\" aria-live=\"polite\">\n",
+    "after": "      {/* bottom: context, joystick, actions, chat */}\n      <div className=\"hud-bottom pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-1.5 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]\">\n        <div className=\"hud-context flex justify-center\">{context}</div>\n        {inCinema && toast && !panel && <div role=\"status\" className=\"hud-toast chip rise mx-auto max-w-[88vw] px-3 py-1 text-center text-sm font-bold\">{toast}</div>}\n        {lines.length > 0 && !expanded && (\n          <div className=\"hud-log w-[min(78vw,21rem)] space-y-1\" aria-live=\"polite\">\n"
+  },
+  {
+    "file": "src/components/GameView.tsx",
+    "line": 510,
+    "before": "      {panel && FRAMES.includes(panel) && <FrameCard id={panel as FrameId} onClose={() => setPanel(null)} />}\n    </div>\n  );\n}\n",
+    "after": "      {panel && FRAMES.includes(panel) && <FrameCard id={panel as FrameId} onClose={() => setPanel(null)} />}\n    </div>\n    </DialogNotice.Provider>\n  );\n}\n"
+  },
+  {
+    "file": "src/components/Modal.tsx",
+    "line": 1,
+    "before": "\"use client\";\nimport { useEffect, useRef } from \"react\";\nimport { T } from \"@/i18n/tn\";\nimport Icon, { type IconName } from \"./Icon\";\n\n/** Shared dialog frame: labelled, focus-aware, closes with Escape, the backdrop or a large button. */\nexport default function Modal({ title, icon, onClose, children, closeLabel = T.menu.close, wide }: { title: string; icon?: IconName; onClose: () => void; children: React.ReactNode; closeLabel?: string; wide?: boolean }) {\n  const close = useRef<HTMLButtonElement>(null);\n  const latest = useRef(onClose);\n",
+    "after": "\"use client\";\nimport { createContext, useContext, useEffect, useRef } from \"react\";\nimport { T } from \"@/i18n/tn\";\nimport Icon, { type IconName } from \"./Icon\";\n\nexport const DialogNotice = createContext<string | undefined>(undefined);\n\n/** Shared dialog frame: labelled, focus-aware, closes with Escape, the backdrop or a large button. */\nexport default function Modal({ title, icon, onClose, children, closeLabel = T.menu.close, wide }: { title: string; icon?: IconName; onClose: () => void; children: React.ReactNode; closeLabel?: string; wide?: boolean }) {\n  const notice = useContext(DialogNotice);\n  const close = useRef<HTMLButtonElement>(null);\n  const latest = useRef(onClose);\n"
+  },
+  {
+    "file": "src/components/Modal.tsx",
+    "line": 27,
+    "before": "  }, []);\n  return (\n    <div className=\"absolute inset-0 z-40 grid place-items-center bg-[#0a0d2a]/65 p-3\" onClick={onClose}>\n      <section ref={box} role=\"dialog\" aria-modal=\"true\" aria-label={title} className={`panel popin flex max-h-[88dvh] w-full flex-col p-4 ${wide ? \"max-w-lg\" : \"max-w-sm\"}`} onClick={(e) => e.stopPropagation()}>\n        <header className=\"flex items-center justify-between gap-3\">\n",
+    "after": "  }, []);\n  return (\n    <div className=\"dialog-shade absolute inset-0 z-40 grid place-items-center bg-[#0a0d2a]/65 p-3\" onClick={(e) => { e.stopPropagation(); if (e.target === e.currentTarget) onClose(); }}>\n      <section ref={box} role=\"dialog\" aria-modal=\"true\" aria-label={title} className={`panel popin flex max-h-[88dvh] w-full flex-col p-4 ${wide ? \"max-w-lg\" : \"max-w-sm\"}`} onClick={(e) => e.stopPropagation()}>\n        <header className=\"flex items-center justify-between gap-3\">\n"
+  },
+  {
+    "file": "src/components/Modal.tsx",
+    "line": 33,
+    "before": "          <button ref={close} className=\"btn btn-icon\" aria-label={closeLabel} onClick={onClose}><Icon name=\"close\" size={16} /></button>\n        </header>\n        <div className=\"scroll mt-3 min-h-0 px-1 pb-1\">{children}</div>\n      </section>\n",
+    "after": "          <button ref={close} className=\"btn btn-icon\" aria-label={closeLabel} onClick={onClose}><Icon name=\"close\" size={16} /></button>\n        </header>\n        {notice && <div role=\"status\" className=\"scroll max-h-[18cqh] shrink-0 px-1 py-1 text-center text-sm text-[#ffe0a0]\">{notice}</div>}\n        <div className=\"scroll mt-3 min-h-0 px-1 pb-1\">{children}</div>\n      </section>\n"
+  },
+  {
+    "file": "src/game/avatar.ts",
+    "line": 40,
+    "before": "\n  constructor(private scene: Phaser.Scene, key: string, name: string, public x: number, public y: number, private mine: boolean, look: Appearance) {\n    this.shadow = scene.add.ellipse(x, y, 13, 5, 0x18142e, 0.3);\n    this.sprite = scene.add.sprite(x, y, key, 0).setOrigin(0.5, 1);\n    this.puppet = new Puppet(scene, `${key}-live`, look);\n",
+    "after": "\n  constructor(private scene: Phaser.Scene, key: string, name: string, public x: number, public y: number, private mine: boolean, look: Appearance) {\n    this.shadow = scene.add.ellipse(x, y, 14, 5, 0x211937, 0.36);\n    this.sprite = scene.add.sprite(x, y, key, 0).setOrigin(0.5, 1);\n    this.puppet = new Puppet(scene, `${key}-live`, look);\n"
+  },
+  {
+    "file": "src/game/avatar.ts",
+    "line": 83,
+    "before": "    if (this.side) this.bubble?.setPosition(x + this.side * (this.bubbleSize.w + 10), Math.max(y - 8, this.ceiling + this.bubbleSize.h + 5));\n    else this.bubble?.setPosition(x, top - (showLabel ? 9 : 2) - this.bubbleLift);\n    this.bubble?.setVisible(this.sprite.visible && !this.hush);\n  }\n\n",
+    "after": "    if (this.side) this.bubble?.setPosition(x + this.side * (this.bubbleSize.w + 10), Math.max(y - 8, this.ceiling + this.bubbleSize.h + 5));\n    else this.bubble?.setPosition(x, top - (showLabel ? 9 : 2) - this.bubbleLift);\n    if (this.bubble) {\n      // Keep the whole sentence on screen as a speaker passes the camera edge.\n      const view = this.scene.cameras.main.worldView;\n      const pad = this.bubbleSize.w + 2;\n      const onScreen = view.contains(x, y);\n      if (onScreen && !this.side) {\n        this.bubble.x = Math.round(Phaser.Math.Clamp(x, view.left + pad, view.right - pad));\n        this.bubble.y = Math.round(Math.max(this.bubble.y, view.top + this.bubbleSize.h + 6));\n      }\n      this.bubble.setVisible(this.sprite.visible && !this.hush && (onScreen || !!this.side));\n    }\n  }\n\n"
+  },
+  {
+    "file": "src/game/avatar.ts",
+    "line": 110,
+    "before": "    t.setY(-6);\n    const box = s.add.container(this.x, this.y - FRAME_H, [g, t]).setDepth(9600).setScale(0.6);\n    s.tweens.add({ targets: box, scale: 1, duration: 170, ease: \"Back.easeOut\" });\n    this.bubble = box;\n    this.bubbleTimer = s.time.delayedCall(Math.min(10000, 3200 + text.length * 75), () => {\n",
+    "after": "    t.setY(-6);\n    const box = s.add.container(this.x, this.y - FRAME_H, [g, t]).setDepth(9600).setScale(0.6);\n    s.tweens.add({ targets: box, scale: 1, duration: 150, ease: \"Quad.easeOut\" });\n    this.bubble = box;\n    this.bubbleTimer = s.time.delayedCall(Math.min(10000, 3200 + text.length * 75), () => {\n"
+  },
+  {
+    "file": "src/game/bookshop-art.ts",
+    "line": 635,
+    "before": "/** Cozy twilight-amber lightmap tuned for Eya's Bookshop interior. */\nexport const BOOKSHOP_LIGHT: { ambient: [number, number, number]; lights: Light[] } = {\n  ambient: [176, 146, 138],\n  lights: [\n    // Arched windows (soft moonlight)\n",
+    "after": "/** Cozy twilight-amber lightmap tuned for Eya's Bookshop interior. */\nexport const BOOKSHOP_LIGHT: { ambient: [number, number, number]; lights: Light[] } = {\n  ambient: [166, 140, 149],\n  lights: [\n    // Arched windows (soft moonlight)\n"
+  },
+  {
+    "file": "src/game/bookshop-art.ts",
+    "line": 652,
+    "before": "    { x: COUNTER_ANCHORS.register.x, y: COUNTER_ANCHORS.register.y, r: 86, c: \"warm\", a: 0.92 },\n    // Reading nook warm pool\n    { x: GALLERY.x + 320, y: 184, r: 68, c: \"warm\", a: 0.78 },\n    // Entrance arch welcome glow\n    { x: GALLERY.x + 184, y: 222, r: 56, c: \"warm\", a: 0.7 },\n",
+    "after": "    { x: COUNTER_ANCHORS.register.x, y: COUNTER_ANCHORS.register.y, r: 86, c: \"warm\", a: 0.92 },\n    // Reading nook warm pool\n    { x: GALLERY.x + 311, y: 186, r: 84, c: \"warm\", a: 0.78 },\n    // Entrance arch welcome glow\n    { x: GALLERY.x + 184, y: 222, r: 56, c: \"warm\", a: 0.7 },\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 10,
+    "before": "import { BookshopStage } from \"./bookshop-stage\";\nimport { Trail } from \"./interp\";\nimport { getPrefs } from \"@/lib/prefs\";\nimport { CinemaStage } from \"./cinema-stage\";\n",
+    "after": "import { BookshopStage } from \"./bookshop-stage\";\nimport { Trail } from \"./interp\";\nimport { graphics } from \"@/m010/island/lite\";\nimport { getPrefs } from \"@/lib/prefs\";\nimport { CinemaStage } from \"./cinema-stage\";\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 30,
+    "before": "/** [hour, rgb] keyframes for the ambient light. Nights stay blue and readable, never black. */\nconst SKY: [number, RGB][] = [\n  [0, [84, 92, 156]], [5, [88, 96, 160]], [6.5, [232, 178, 186]], [8, [255, 252, 246]], [10, [255, 255, 255]], [16.5, [255, 255, 255]],\n  [18, [255, 204, 160]], [19.2, [214, 146, 162]], [20.5, [124, 112, 178]], [21.5, [88, 96, 160]], [24, [84, 92, 156]],\n];\nfunction skyAt(hour: number): { c: RGB; night: number } {\n",
+    "after": "/** [hour, rgb] keyframes for the ambient light. Nights stay blue and readable, never black. */\nconst SKY: [number, RGB][] = [\n  [0, [88, 104, 166]], [5, [94, 109, 168]], [6.5, [232, 178, 186]], [8, [255, 252, 246]], [10, [255, 255, 255]], [16.5, [255, 255, 255]],\n  [18, [255, 204, 160]], [19.2, [214, 146, 162]], [20.5, [124, 112, 178]], [21.5, [94, 109, 168]], [24, [88, 104, 166]],\n];\nfunction skyAt(hour: number): { c: RGB; night: number } {\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 323,
+    "before": "    const cam = this.cameras.main, want = this.b.finaleOpen ? 0 : (this.b.sheet * 0.31) / cam.zoom;\n    if (this.raised === want) return;\n    this.raised = Math.abs(want - this.raised) < 0.3 ? want : this.raised + (want - this.raised) * Math.min(1, dt * 7);\n    if (!this.b.finaleOpen) cam.setFollowOffset(0, 10 - this.raised);\n  }\n",
+    "after": "    const cam = this.cameras.main, want = this.b.finaleOpen ? 0 : (this.b.sheet * 0.31) / cam.zoom;\n    if (this.raised === want) return;\n    this.raised = Math.abs(want - this.raised) < 0.3 ? want : this.raised + (want - this.raised) * (1 - Math.exp(-7.5 * dt));\n    if (!this.b.finaleOpen) cam.setFollowOffset(0, 10 - this.raised);\n  }\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 341,
+    "before": "    this.b.local = { x, y, dir, moving: false, pose: \"none\", zone: this.zoneNow() };\n    this.me.render(`${dir}-idle0`, \"none\", dir, 0, 0, false);\n    if (before !== this.room) { this.frameCamera(); this.cameras.main.fadeIn(280, 20, 18, 42); }\n    this.lastZone = this.b.local.zone;\n    this.b.onZone(this.lastZone);\n",
+    "after": "    this.b.local = { x, y, dir, moving: false, pose: \"none\", zone: this.zoneNow() };\n    this.me.render(`${dir}-idle0`, \"none\", dir, 0, 0, false);\n    if (before !== this.room) { this.frameCamera(); if (!getPrefs().calm) this.cameras.main.fadeIn(240, 20, 18, 42); }\n    this.lastZone = this.b.local.zone;\n    this.b.onZone(this.lastZone);\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 519,
+    "before": "  }\n  /** Once seated, a narrow screen settles on the film instead of following the player. */\n  private cinemaCamera() {\n    if (this.room?.id !== \"cinema-in\") return;\n    const cam = this.cameras.main, r = this.room, want = this.settled && cam.width / cam.zoom < r.w + 12;\n",
+    "after": "  }\n  /** Once seated, a narrow screen settles on the film instead of following the player. */\n  private cinemaCamera(dt: number) {\n    if (this.room?.id !== \"cinema-in\") return;\n    const cam = this.cameras.main, r = this.room, want = this.settled && cam.width / cam.zoom < r.w + 12;\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 527,
+    "before": "      if (want) cam.stopFollow(); else { cam.startFollow(this.me.sprite, true, 0.12, 0.12, 0, 10); cam.scrollX = x; }\n    }\n    if (want) cam.scrollX += (r.x + CINEMA_SCREEN.x + CINEMA_SCREEN.w / 2 - cam.width / 2 - cam.scrollX) * 0.1;\n  }\n  /** Where the in-world screen is on the page, so the video can be laid exactly over it. */\n",
+    "after": "      if (want) cam.stopFollow(); else { cam.startFollow(this.me.sprite, true, 0.12, 0.12, 0, 10); cam.scrollX = x; }\n    }\n    if (want) cam.scrollX += (r.x + CINEMA_SCREEN.x + CINEMA_SCREEN.w / 2 - cam.width / 2 - cam.scrollX) * (1 - Math.exp(-6.32 * dt));\n  }\n  /** Where the in-world screen is on the page, so the video can be laid exactly over it. */\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 761,
+    "before": "    this.environment(time, delta, dt, bothSitting, star);\n",
+    "after": "    if (!document.hidden) this.environment(time, delta, dt, bothSitting, star);\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 762,
+    "before": "    this.cinemaCamera();\n",
+    "after": "    this.cinemaCamera(dt);\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 867,
+    "before": "    if (room) return;\n\n    for (const h of this.halos) h.setAlpha(night * 0.55);\n    this.marquee.forEach((s, i) => s.setVisible(!!b.cinema.view?.show && (Math.floor(time / 240) + (i >> 1)) % 2 === 0).setTint(i % 4 < 2 ? 0xfff6cf : 0xffb84f));\n    const calm = getPrefs().calm;\n    for (let i = 0; i < this.fireflies.length; i++) {\n      const f = this.fireflies[i];\n      f.s.setVisible(!calm || i % 3 === 0);\n      f.p += dt;\n      f.s.setPosition(Math.round(f.ox + Math.sin(f.p * 0.7) * 13), Math.round(f.oy + Math.cos(f.p * 0.9) * 8)).setAlpha(night * Math.max(0, Math.sin(f.p * 1.5)) * 0.95);\n    }\n    for (const q of this.glints) { q.p += dt; q.s.setAlpha(night * (0.25 + 0.5 * Math.abs(Math.sin(q.p * 1.7)))).setX(q.ox + Math.round(Math.sin(q.p * 2) * 1.5)); }\n    for (const f of this.fairy) if (f.visible) f.setAlpha(0.55 + 0.45 * Math.sin(time / 420 + f.x));\n    if (this.boat) this.boat.setY(38 * TILE + 6 + Math.round(Math.sin(time / 900)));\n",
+    "after": "    if (room) return;\n\n    const quality = graphics(), calm = getPrefs().calm;\n    const stride = calm || quality === \"Low\" ? 3 : quality === \"Balanced\" ? 2 : 1;\n    for (const h of this.halos) h.setAlpha(night * 0.55);\n    this.marquee.forEach((s, i) => s.setVisible(!!b.cinema.view?.show && (Math.floor(time / 240) + (i >> 1)) % 2 === 0).setTint(i % 4 < 2 ? 0xfff6cf : 0xffb84f));\n    for (let i = 0; i < this.fireflies.length; i++) {\n      const f = this.fireflies[i];\n      const visible = night > 0 && i % stride === 0 && f.ox > view.left - 16 && f.ox < view.right + 16 && f.oy > view.top - 10 && f.oy < view.bottom + 10;\n      f.s.setVisible(visible);\n      if (!visible) continue;\n      f.p += dt;\n      f.s.setPosition(Math.round(f.ox + Math.sin(f.p * 0.7) * 13), Math.round(f.oy + Math.cos(f.p * 0.9) * 8)).setAlpha(night * Math.max(0, Math.sin(f.p * 1.5)) * 0.95);\n    }\n    // Reflections share a rippling waterline, broken into short pixel bands.\n    for (const q of this.glints) {\n      const visible = night > 0 && q.ox >= view.left - 8 && q.ox <= view.right + 8 && q.oy >= view.top - 4 && q.oy <= view.bottom + 4;\n      q.s.setVisible(visible);\n      if (!visible) continue;\n      const ripple = calm ? 0 : Math.sin(time / 690 + q.oy * 0.16 + q.p);\n      q.s.setAlpha(night * (0.46 + ripple * 0.21)).setScale(ripple > 0.55 ? 2 : 1, 1)\n        .setPosition(Math.round(q.ox + ripple * 2), Math.round(q.oy));\n    }\n    for (const f of this.fairy) if (f.visible) f.setAlpha(0.55 + 0.45 * Math.sin(time / 420 + f.x));\n    if (this.boat) this.boat.setY(38 * TILE + 6 + Math.round(Math.sin(time / 900)));\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 882,
+    "before": "      m.p += dt;\n      const day = night < 0.35;\n      m.s.setVisible(day);\n      if (day) m.s.setPosition(m.ox + Math.sin(m.p * 0.6) * 34 + Math.sin(m.p * 1.7) * 9, m.oy + Math.cos(m.p * 0.5) * 20 + Math.sin(m.p * 3.1) * 4).setTexture(`butterfly-${Math.floor(m.p * 7) % 2}`);\n    }\n    for (const pt of this.petals) {\n      pt.s.setVisible(!calm);\n      if (calm) continue;\n      pt.ph += dt;\n      pt.s.y += pt.vy * dt;\n",
+    "after": "      m.p += dt;\n      const day = night < 0.35;\n      m.s.setVisible(day && !calm);\n      if (day && !calm) m.s.setPosition(m.ox + Math.sin(m.p * 0.6) * 34 + Math.sin(m.p * 1.7) * 9, m.oy + Math.cos(m.p * 0.5) * 20 + Math.sin(m.p * 3.1) * 4).setTexture(`butterfly-${Math.floor(m.p * 7) % 2}`);\n    }\n    for (let i = 0; i < this.petals.length; i++) {\n      const pt = this.petals[i], active = !calm && i % stride === 0;\n      pt.s.setVisible(active);\n      if (!active) continue;\n      pt.ph += dt;\n      pt.s.y += pt.vy * dt;\n"
+  },
+  {
+    "file": "src/game/createGame.ts",
+    "line": 897,
+    "before": "    // after midnight, small paper lanterns drift up over the hill\n    this.idleTimer += delta;\n    if (b.midnight.celebration && b.local.zone === \"hill\" && this.idleTimer > 620) {\n      this.idleTimer = 0;\n      const x = view.left + Math.random() * view.width, s = this.add.image(x, view.bottom + 8, \"skylantern\").setDepth(9100).setAlpha(0.95);\n",
+    "after": "    // after midnight, small paper lanterns drift up over the hill\n    this.idleTimer += delta;\n    if (!calm && b.midnight.celebration && b.local.zone === \"hill\" && this.idleTimer > 620) {\n      this.idleTimer = 0;\n      const x = view.left + Math.random() * view.width, s = this.add.image(x, view.bottom + 8, \"skylantern\").setDepth(9100).setAlpha(0.95);\n"
+  },
+  {
+    "file": "src/game/light.ts",
+    "line": 1,
+    "before": "import Phaser from \"phaser\";\nimport { canvas, dither } from \"./pixels\";\nimport type { Light } from \"./interiors\";\n\nconst COLORS: Record<Light[\"c\"], [number, number, number]> = { warm: [255, 190, 118], cool: [120, 150, 235], fire: [255, 146, 82] };\nconst SIZE = 64;\nconst SCALE = 2; // one light texel covers 2\u00d72 native pixels: soft, but still pixel art\n",
+    "after": "import { graphics } from \"@/m010/island/lite\";\nimport { getPrefs } from \"@/lib/prefs\";\nimport Phaser from \"phaser\";\nimport { canvas, dither } from \"./pixels\";\nimport type { Light } from \"./interiors\";\n\nconst COLORS: Record<Light[\"c\"], [number, number, number]> = { warm: [255, 184, 110], cool: [128, 170, 244], fire: [255, 146, 82] };\nconst SIZE = 64;\nconst SCALE = 2; // one light texel covers 2\u00d72 native pixels: soft, but still pixel art\n"
+  },
+  {
+    "file": "src/game/light.ts",
+    "line": 44,
+    "before": "    if (key !== this.last) { this.drawn.t = -1e9; this.last = key; this.tex.setSize(w, h); this.img.setTexture(\"lightmap\").setOrigin(0).setScale(SCALE); }\n    const x0 = Math.floor(view.x / SCALE) * SCALE - SCALE, y0 = Math.floor(view.y / SCALE) * SCALE - SCALE;\n    // Flame flicker does not need 60 uploads a second: repaint when the view moves, else about 30 times.\n    if (key === this.last && x0 === this.drawn.x && y0 === this.drawn.y && t - this.drawn.t < 32) return;\n    this.drawn = { x: x0, y: y0, t };\n    const c = this.tex.context;\n",
+    "after": "    if (key !== this.last) { this.drawn.t = -1e9; this.last = key; this.tex.setSize(w, h); this.img.setTexture(\"lightmap\").setOrigin(0).setScale(SCALE); }\n    const x0 = Math.floor(view.x / SCALE) * SCALE - SCALE, y0 = Math.floor(view.y / SCALE) * SCALE - SCALE;\n    // Keep moving edges aligned. Idle uploads are independent of the simulation clock.\n    const quality = graphics(), steady = getPrefs().calm || quality === \"Low\";\n    const interval = steady ? 100 : quality === \"Balanced\" ? 48 : 32;\n    if (key === this.last && x0 === this.drawn.x && y0 === this.drawn.y && t - this.drawn.t < interval) return;\n    this.drawn = { x: x0, y: y0, t };\n    const c = this.tex.context;\n"
+  },
+  {
+    "file": "src/game/light.ts",
+    "line": 55,
+    "before": "    c.globalCompositeOperation = \"lighter\";\n    for (const l of lights) {\n      const f = l.flicker ? 1 + (Math.sin(t / 90 + l.x) * 0.04 + Math.sin(t / 37 + l.y) * 0.03) * l.flicker : 1;\n      const r = (l.r * f) / SCALE, x = (l.x - x0) / SCALE, y = (l.y - y0) / SCALE;\n      if (x < -r || y < -r || x > w + r || y > h + r) continue;\n",
+    "after": "    c.globalCompositeOperation = \"lighter\";\n    for (const l of lights) {\n      const f = !steady && l.flicker ? 1 + (Math.sin(t / 90 + l.x) * 0.04 + Math.sin(t / 37 + l.y) * 0.03) * l.flicker : 1;\n      const r = (l.r * f) / SCALE, x = (l.x - x0) / SCALE, y = (l.y - y0) / SCALE;\n      if (x < -r || y < -r || x > w + r || y > h + r) continue;\n"
+  },
+  {
+    "file": "src/i18n/tn.ts",
+    "line": 13,
+    "before": "\nexport const T = {\n  title: \"Somewhere With You\",\n  description: \"Denya sghira lina lethnin.\",\n",
+    "after": "\nexport const T = {\n  graphics: { title: \"Graphics\", hint: \"Reduced motion, data saver or low battery can limit effects.\" },\n  shopTitle: \"Bookshop\",\n  title: \"Somewhere With You\",\n  description: \"Denya sghira lina lethnin.\",\n"
+  }
+]
