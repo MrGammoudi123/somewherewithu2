@@ -120,11 +120,11 @@ export const giftLine = (k: GiftKind) => (k === "coffee" ? SAY.coffee : k === "p
 
 export type Motif = "books" | "pizza" | "coffee" | "butterfly" | "questions";
 export const BEFORE: { id: Motif; title: string; caption: string }[] = [
-  { id: "books", title: "The Bookshop", caption: "A shelf, a quiet corner, one more page before leaving." },
-  { id: "pizza", title: "Pizza Memories", caption: "“Chnowa nekel lyoum?” The easiest answer was always the warm one." },
-  { id: "coffee", title: "Coffee Break", caption: "Five minutes that somehow became an hour." },
-  { id: "butterfly", title: "The Flower and the Butterfly", caption: "One stays and blooms. One wanders, and knows where to come back." },
-  { id: "questions", title: "Little Questions", caption: "Ftart? Wselt? Labes? Small words that mean: I am thinking of you." },
+  { id: "books", title: "A New Page", caption: "This story is yours to write." },
+  { id: "pizza", title: "A Simple Moment", caption: "Make a little time for each other." },
+  { id: "coffee", title: "A Quiet Corner", caption: "A place for talking, listening and being yourself." },
+  { id: "butterfly", title: "The Flower and the Butterfly", caption: "Let a new memory grow at its own pace." },
+  { id: "questions", title: "Your Own Words", caption: "The empty pages are waiting for the words you choose." },
 ];
 
 export const MEMORIES: Record<MemoryId, { title: string; caption: string; art: Motif | "lantern" | "tree" | "castle" | "coin" | "music" | "film" | "photo" | "sun" }> = {

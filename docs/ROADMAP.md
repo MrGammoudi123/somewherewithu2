@@ -113,7 +113,7 @@ M007.2–M007.4 are merged. M007.5 is an isolated review candidate; no productio
 - [ ] Two real devices on two networks; listening to the sounds once
 - Not included: carrying / piggyback (P2), sitting reactions other than Comfort
 
-### M007.5 — Maktabet Eya / Our Little Bookshop 🟡
+### M007.5 — Maktabet Maram / Our Little Bookshop 🟡
 - [x] Walkable castle shop, animated customers, shelves, wrapping, cashier and shop upgrades.
 - [x] Preserve memory frames and server midnight gate; isolated demo for owner review.
 - [x] Local demo sale, build, lint, 135 unit tests including continuous NPC paths.

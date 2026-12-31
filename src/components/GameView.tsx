@@ -18,7 +18,7 @@ import { clockText } from "@/lib/cinema-sync";
 import type { MidnightState } from "@/lib/midnight";
 import { INTERACT_TTL_MS } from "@/lib/world";
 import { Book, CafeStation, Deck, Decor, Dock, Fire, Garden, KeyHint } from "./Activities";
-import { BookshopHud, BookshopLedgerSection, CatDock, DropCounterDock, EyaNoteModal, RegisterDock, ShelfDock, UpgradesModal, WrapDeskDock } from "./Bookshop";
+import { BookshopHud, BookshopLedgerSection, CatDock, DropCounterDock, MaramNoteModal, RegisterDock, ShelfDock, UpgradesModal, WrapDeskDock } from "./Bookshop";
 import Cinema from "./cinema/Cinema";
 import FilmPicker from "./cinema/FilmPicker";
 import Icon, { type IconName } from "./Icon";
@@ -36,7 +36,7 @@ export type Info = {
   position: { x: number; y: number; dir: "up" | "down" | "left" | "right" } | null;
   relationship?: { startDate: string; serverNow: number; sample?: boolean } | null;
 };
-type Panel = "shop" | "comfort" | "relationship" | "journal" | "deck" | "decor" | "book" | "surprise" | "films" | "upgrades" | "eya-note" | FrameId;
+type Panel = "shop" | "comfort" | "relationship" | "journal" | "deck" | "decor" | "book" | "surprise" | "films" | "upgrades" | "maram-note" | FrameId;
 const FRAMES: readonly string[] = ["library", "pizza", "months"];
 const IDLE: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };
 const noChange = () => () => {};
@@ -415,8 +415,8 @@ export default function GameView({ info, onLogout, onEditLook }: { info: Info; o
       );
     } else if (spotId === "book") {
       context = <Go touch={touch} icon="journal" label={T.library.book} onClick={() => { audio.play("page"); setPanel("book"); }} />;
-    } else if (spotId === "eya-note") {
-      context = <Go touch={touch} icon="note" label={T.bookshop.noteOpen} onClick={() => { audio.play("heart"); void net.current?.bookshop({ type: "open_note" }); setPanel("eya-note"); }} />;
+    } else if (spotId === "maram-note") {
+      context = <Go touch={touch} icon="note" label={T.bookshop.noteOpen} onClick={() => { audio.play("heart"); void net.current?.bookshop({ type: "open_note" }); setPanel("maram-note"); }} />;
     } else if (spotId === "upgrades") {
       context = <Go touch={touch} icon="upgrade" label={T.bookshop.upgradesOpen} onClick={() => { audio.play("page"); setPanel("upgrades"); }} />;
     } else if (spotId === "shop-cat") {
@@ -528,7 +528,7 @@ export default function GameView({ info, onLogout, onEditLook }: { info: Info; o
       {panel === "decor" && <Decor {...act} onClose={() => setPanel(null)} />}
       {panel === "book" && <Book world={world} extra={shopView ? <BookshopLedgerSection view={shopView} /> : undefined} onClose={() => setPanel(null)} />}
       {panel === "upgrades" && shopView && <UpgradesModal view={shopView} net={net} say={say} onClose={() => setPanel(null)} />}
-      {panel === "eya-note" && <EyaNoteModal onClose={() => setPanel(null)} />}
+      {panel === "maram-note" && <MaramNoteModal onClose={() => setPanel(null)} />}
       {panel === "films" && engine && <FilmPicker bridge={engine.bridge} net={engine.net} names={names} say={say} onClose={() => setPanel(null)} />}
       {panel && FRAMES.includes(panel) && <FrameCard id={panel as FrameId} onClose={() => setPanel(null)} />}
     </div>

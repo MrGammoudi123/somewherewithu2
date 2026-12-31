@@ -32,8 +32,8 @@
   {
     "file": "src/components/GameView.tsx",
     "line": 35,
-    "before": "  relationship?: { startDate: string; serverNow: number; sample?: boolean } | null;\n};\ntype Panel = \"comfort\" | \"relationship\" | \"journal\" | \"deck\" | \"decor\" | \"book\" | \"surprise\" | \"films\" | \"upgrades\" | \"eya-note\" | FrameId;\nconst FRAMES: readonly string[] = [\"library\", \"pizza\", \"months\"];\nconst IDLE: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };\n",
-    "after": "  relationship?: { startDate: string; serverNow: number; sample?: boolean } | null;\n};\ntype Panel = \"shop\" | \"comfort\" | \"relationship\" | \"journal\" | \"deck\" | \"decor\" | \"book\" | \"surprise\" | \"films\" | \"upgrades\" | \"eya-note\" | FrameId;\nconst FRAMES: readonly string[] = [\"library\", \"pizza\", \"months\"];\nconst IDLE: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };\n"
+    "before": "  relationship?: { startDate: string; serverNow: number; sample?: boolean } | null;\n};\ntype Panel = \"comfort\" | \"relationship\" | \"journal\" | \"deck\" | \"decor\" | \"book\" | \"surprise\" | \"films\" | \"upgrades\" | \"maram-note\" | FrameId;\nconst FRAMES: readonly string[] = [\"library\", \"pizza\", \"months\"];\nconst IDLE: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };\n",
+    "after": "  relationship?: { startDate: string; serverNow: number; sample?: boolean } | null;\n};\ntype Panel = \"shop\" | \"comfort\" | \"relationship\" | \"journal\" | \"deck\" | \"decor\" | \"book\" | \"surprise\" | \"films\" | \"upgrades\" | \"maram-note\" | FrameId;\nconst FRAMES: readonly string[] = [\"library\", \"pizza\", \"months\"];\nconst IDLE: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };\n"
   },
   {
     "file": "src/components/GameView.tsx",
@@ -146,8 +146,8 @@
   {
     "file": "src/game/bookshop-art.ts",
     "line": 635,
-    "before": "/** Cozy twilight-amber lightmap tuned for Eya's Bookshop interior. */\nexport const BOOKSHOP_LIGHT: { ambient: [number, number, number]; lights: Light[] } = {\n  ambient: [176, 146, 138],\n  lights: [\n    // Arched windows (soft moonlight)\n",
-    "after": "/** Cozy twilight-amber lightmap tuned for Eya's Bookshop interior. */\nexport const BOOKSHOP_LIGHT: { ambient: [number, number, number]; lights: Light[] } = {\n  ambient: [166, 140, 149],\n  lights: [\n    // Arched windows (soft moonlight)\n"
+    "before": "/** Cozy twilight-amber lightmap tuned for Maram's Bookshop interior. */\nexport const BOOKSHOP_LIGHT: { ambient: [number, number, number]; lights: Light[] } = {\n  ambient: [176, 146, 138],\n  lights: [\n    // Arched windows (soft moonlight)\n",
+    "after": "/** Cozy twilight-amber lightmap tuned for Maram's Bookshop interior. */\nexport const BOOKSHOP_LIGHT: { ambient: [number, number, number]; lights: Light[] } = {\n  ambient: [166, 140, 149],\n  lights: [\n    // Arched windows (soft moonlight)\n"
   },
   {
     "file": "src/game/bookshop-art.ts",

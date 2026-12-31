@@ -115,7 +115,7 @@ export class ServerLink implements BedroomLink {
 
 export const DEMO_PEOPLE: Record<Role, Look> = {
   host: { name: "Iheb", appearance: { skin: "#f0c39a", hair: "#3b2a2a", hairStyle: "short", outfit: "#4f7cd9" } },
-  guest: { name: "Eya", appearance: { skin: "#f4cfb0", hair: "#5a2e2e", hairStyle: "long", outfit: "#e0709a" } },
+  guest: { name: "Maram", appearance: { skin: "#f4cfb0", hair: "#5a2e2e", hairStyle: "long", outfit: "#e0709a" } },
 };
 
 /** One in-page world running the very same rules as the server. Nothing leaves the browser. */

@@ -111,7 +111,7 @@ try {
   await admin.connect(); await admin.query("create schema " + schema); made = true; await db.connect(); await db.query("set timezone='UTC'");
   for (const s of readFileSync("netlify/database/migrations/0000_create_world_tables.sql", "utf8").split("--> statement-breakpoint")) await db.query(s); // no migration in this release
   const look = (o, hs) => ({ skin: "#f0c39a", hair: "#3b2a2a", hairStyle: hs, outfit: o });
-  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Eya',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
+  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Maram',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
   await db.query("insert into presence(player_id,x,y,dir) values(17,440,470,'down'),(29,470,474,'down')");
   await db.query("insert into world_state(key,value) values('existing-progress','{\"tree\":3}'),('m0072:home','{\"rug\":2}')");
   await db.query("insert into journal_entries(author_id,title,body) values(29,'Kept','Kept intact')");
@@ -173,7 +173,7 @@ try {
   assert.equal((await state()).last.outcome, "cancelled");
   await ask(h, "hug"); await dialog(g).waitFor();
   await db.query("update world_state set value = jsonb_set(value,'{ask,at}',to_jsonb(((value->'ask'->>'at')::bigint - 31000))) where key='m0074:reaction'"); // half a minute passes
-  await until(async () => (await state()).last.outcome === "expired", "expired"); await dialog(g).waitFor({ state: "hidden" }); await h.page.getByText(T.react.expired("Eya")).waitFor();
+  await until(async () => (await state()).last.outcome === "expired", "expired"); await dialog(g).waitFor({ state: "hidden" }); await h.page.getByText(T.react.expired("Maram")).waitFor();
   assert.equal((await state()).duet, null);
   pass("declining, cancelling and an unanswered invitation all end quietly, on both screens");
 
@@ -193,7 +193,7 @@ try {
 
   // --- distance
   await both([440, 470], [560, 470]);
-  await open(h); await btn(h, T.actions.hug).click({ force: true }); await h.page.getByText(T.react.walk("Eya")).first().waitFor(); assert.equal((await api(h, { action: "request", kind: "hug" })).status(), 409);
+  await open(h); await btn(h, T.actions.hug).click({ force: true }); await h.page.getByText(T.react.walk("Maram")).first().waitFor(); assert.equal((await api(h, { action: "request", kind: "hug" })).status(), 409);
   await both(...HOME); await ask(h, "hug"); await dialog(g).waitFor();
   await h.page.keyboard.down("ArrowLeft"); await until(async () => 470 - (await pres("host")).x > 70, "walked off"); await h.page.keyboard.up("ArrowLeft");
   await answer(g); await g.page.getByText(T.err.reactFar).waitFor(); assert((await state()).ask, "the invitation is still open");
@@ -239,7 +239,7 @@ try {
 
   // --- a longer loss
   await ask(h, "hands"); await answer(g); await playing("hands", "link");
-  await g.ctx.setOffline(true); await until(async () => (await probe(h)).phase === "free", "released after she disappears", 14000); await h.page.getByText(T.react.lost("Eya")).waitFor(); await walks(h, "ArrowUp");
+  await g.ctx.setOffline(true); await until(async () => (await probe(h)).phase === "free", "released after she disappears", 14000); await h.page.getByText(T.react.lost("Maram")).waitFor(); await walks(h, "ArrowUp");
   await until(async () => (await probe(g)).phase === "free", "her own screen lets go too", 14000);
   await g.ctx.setOffline(false); await until(async () => Date.now() - (await pres("guest")).updated_at.getTime() < 1200, "back online"); assert.equal((await state()).duet, null); await walks(g, "ArrowUp"); assert.equal((await probe(g)).phase, "free");
   pass("a long disconnect frees the one who stays, explains it, and the other one returns unstuck");
@@ -252,7 +252,7 @@ try {
     await until(async () => (await pres(s.role)).emote === k, "solo " + k); assert.equal((await state()).ask, null, "no permission needed");
     await sleep(k === "sad" ? 100 : 700); if (k !== "sad") await snap(seen, "solo-" + k);
   }
-  await h.page.getByText(T.react.sad("Eya", "guest")).waitFor(); await snap(h, "sad-nudge"); await btn(h, T.actions.comfort).click(); await answer(g); await playing("comfort"); await free("comfort ends"); await until(async () => (await pres("guest")).pose === "sit" && (await pres("host")).pose === "sit", "they stay sitting together");
+  await h.page.getByText(T.react.sad("Maram", "guest")).waitFor(); await snap(h, "sad-nudge"); await btn(h, T.actions.comfort).click(); await answer(g); await playing("comfort"); await free("comfort ends"); await until(async () => (await pres("guest")).pose === "sit" && (await pres("host")).pose === "sit", "they stay sitting together");
   pass("solo reactions need no answer; a sad face offers Comfort to the other one");
 
   // --- on a bench

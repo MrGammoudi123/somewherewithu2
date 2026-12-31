@@ -78,7 +78,7 @@ try {
   await db.query("set timezone='UTC'");
   for (const q of readFileSync("netlify/database/migrations/0000_create_world_tables.sql", "utf8").split("--> statement-breakpoint")) await db.query(q);
   const look = (o, h) => ({ skin: "#f0c39a", hair: "#3b2a2a", hairStyle: h, outfit: o });
-  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Eya',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
+  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Maram',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
   await db.query("insert into presence(player_id,x,y,dir) values(17,470,560,'down'),(29,492,560,'down')");
   await launch(true);
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
@@ -94,7 +94,7 @@ try {
   const h = await session("host");
   const g = await session("guest", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await step("two independent sessions see each other", async () => {
-    await see(h, T.status.here("Eya")); await see(g, T.status.here("Iheb"));
+    await see(h, T.status.here("Maram")); await see(g, T.status.here("Iheb"));
     await snap(h, "two-together-desktop"); await snap(g, "two-together-mobile");
   });
   await step("movement from one screen reaches the shared state", async () => {
@@ -125,12 +125,12 @@ try {
     let from;
     try {
       await see(g, T.status.reconnecting);
-      if (seconds > 12) await see(h, T.status.waiting("Eya"), 20000);
+      if (seconds > 12) await see(h, T.status.waiting("Maram"), 20000);
       await sleep(Math.max(0, seconds * 1000 - 3000));
     } finally { from = performance.now(); await g.ctx.setOffline(false); }
     await see(g, T.status.here("Iheb"));
     const back = Math.round(performance.now() - from);
-    await see(h, T.status.here("Eya"));
+    await see(h, T.status.here("Maram"));
     return `back in ${back} ms`;
   });
   await step("a hidden tab stops all traffic after its grace period and resumes at once", async () => {
@@ -160,7 +160,7 @@ try {
   let eventAt = 0;
   await step("rehearsal: both on the bridge, one lantern is enough, the countdown survives a refresh and a wrong clock", async () => {
     await at(h, 29.5 * 16, 38 * 16);
-    // Eya's phone believes it is a day later, in another time zone.
+    // Maram's phone believes it is a day later, in another time zone.
     await g.page.context().addInitScript(() => { const now = Date.now.bind(Date); Date.now = () => now() + 86_400_000; });
     await at(g, 29.5 * 16, 37 * 16);
     const r = await api(h, "/api/world/midnight", { action: "start" });

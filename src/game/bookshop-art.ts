@@ -1,5 +1,5 @@
 /**
- * Hand-crafted procedural pixel art for Eya's Bookshop & Stationery Store.
+ * Hand-crafted procedural pixel art for Maram's Bookshop & Stationery Store.
  * Follows the Art Bible: warm amber light, Sidi-Bou-Saïd cobalt accents, no pure black outlines,
  * crisp 1:1 native pixels with ordered dithering and contact shadows.
  */
@@ -169,7 +169,7 @@ function paintBookshopBase(scene: Phaser.Scene) {
   R(c, "#5a3628", 246, 13, 72, 31);
   R(c, "#b07b4a", 247, 14, 70, 29);
   R(c, "#23363b", 249, 16, 66, 25);
-  // Crisp chalk sketch lines ("MAKTABET EYA" vibe + little heart & book)
+  // Crisp chalk sketch lines ("MAKTABET MARAM" vibe + little heart & book)
   R(c, "#fff0dc", 254, 20, 32, 2);
   R(c, "#ffa6c5", 254, 25, 22, 2);
   R(c, "#ffe09a", 254, 30, 38, 1);
@@ -438,7 +438,7 @@ function paintItems(scene: Phaser.Scene) {
     R(c, "#ffd27a", 5, 3, 2, 2);
   });
 
-  // Personal surprise heart-sealed envelope ("To Eya")
+  // Personal surprise heart-sealed envelope ("To Maram")
   mk("item-note", 12, 10, (c) => {
     R(c, "#fff6e6", 1, 2, 10, 7);
     R(c, "#e8d8c2", 2, 3, 8, 1);
@@ -632,7 +632,7 @@ export function makeBookshopArt(scene: Phaser.Scene) {
   paintUpgrades(scene);
 }
 
-/** Cozy twilight-amber lightmap tuned for Eya's Bookshop interior. */
+/** Cozy twilight-amber lightmap tuned for Maram's Bookshop interior. */
 export const BOOKSHOP_LIGHT: { ambient: [number, number, number]; lights: Light[] } = {
   ambient: [166, 140, 149],
   lights: [

@@ -3,7 +3,7 @@
  * calls an API: everything lives in this tab. The rules are the real ones — the same reducers that
  * run on the server decide about the café, the cinema and the reactions.
  *
- * One player: Eya is simulated. Two players: the page holds one of these and its two frames share it.
+ * One player: Maram is simulated. Two players: the page holds one of these and its two frames share it.
  */
 import type { Appearance } from "@/db/schema";
 import type { Dir, PartnerState } from "@/game/bridge";
@@ -39,7 +39,7 @@ if (process.env.SWY_REVIEW_BUILD === "true") void import("@/m014/content").then(
 
 export const DEMO: Record<Role, { name: string; appearance: Appearance }> = {
   host: { name: "Iheb", appearance: { skin: "#f0c39a", hair: "#3b2a2a", hairStyle: "short", outfit: "#4f7cd9" } },
-  guest: { name: "Eya", appearance: { skin: "#f4cfb0", hair: "#5a2e2e", hairStyle: "long", outfit: "#e0709a" } },
+  guest: { name: "Maram", appearance: { skin: "#f4cfb0", hair: "#5a2e2e", hairStyle: "long", outfit: "#e0709a" } },
 };
 /** Buttons of the review panel. */
 export type DemoPress = "pause" | "play" | "skip" | "spawn-guest" | "order" | "drop" | { perform: Kind } | { ask: Kind } | { answers: boolean } | { tour: readonly Kind[] };
@@ -154,7 +154,7 @@ export class DemoServer {
     return new URLSearchParams(window.location.search).get("as") === "host" ? "host" : "guest";
   }
 
-  /** Smart solo partner simulation: runs whichever role the user isn't playing (Iheb or Eya). Never runs in Duo! */
+  /** Smart solo partner simulation: runs whichever role the user isn't playing (Iheb or Maram). Never runs in Duo! */
   private simulate(now: number, myRole: Role) {
     const aiRole = other(myRole), me = this.who[myRole], her = this.who[aiRole], dt = Math.min(700, now - this.ticked) / 1000, room = roomAt(me);
     this.ticked = now; her.seen = now; her.moving = false;
@@ -181,7 +181,7 @@ export class DemoServer {
     this.entered = room?.id === "cinema-in" ? this.entered ?? now : null;
     if (room?.id === "cinema-in") return void Object.assign(her, this.cinemaMate(now, me));
 
-    // Inside Eya's Bookshop: AI runs the other shopkeeper role smoothly in-world!
+    // Inside Maram's Bookshop: AI runs the other shopkeeper role smoothly in-world!
     if (room?.id === "gallery") {
       if (roomAt(her)?.id !== "gallery") {
         Object.assign(her, SHOP_DEMO_SPAWN[aiRole], { pose: "none" });

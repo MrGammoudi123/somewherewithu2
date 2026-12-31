@@ -107,7 +107,7 @@ try {
   // The untouched first migration is the whole schema: the cinema adds no table and no column.
   for (const s of readFileSync("netlify/database/migrations/0000_create_world_tables.sql", "utf8").split("--> statement-breakpoint")) await db.query(s);
   const look = (o, h) => ({ skin: "#f0c39a", hair: "#3b2a2a", hairStyle: h, outfit: o });
-  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Eya',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
+  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Maram',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
   await db.query("insert into presence(player_id,x,y,dir,zone) values(17,750,390,'up','cinema'),(29,772,392,'up','cinema')");
   await db.query("insert into world_state(key,value) values('existing-progress','{\"tree\":3}'),('m0072:home','{\"rug\":2}')");
   await db.query("insert into journal_entries(author_id,title,body) values(29,'Prior memory','Kept intact')");
@@ -131,7 +131,7 @@ try {
   await h.page.keyboard.press("e");
   await btn(g, T.cinema.enter, false).tap();
   await until(async () => (await pres("host")).zone === "cinema-in" && (await pres("guest")).zone === "cinema-in", "both inside");
-  await until(async () => (await h.page.getByRole("status").filter({ hasText: T.status.here("Eya") }).count()) > 0, "partner visible");
+  await until(async () => (await h.page.getByRole("status").filter({ hasText: T.status.here("Maram") }).count()) > 0, "partner visible");
   await sleep(900); await snap(h, "02-lobby");
   pass("both walk in through the real door: host with E, guest with a tap");
 
@@ -152,7 +152,7 @@ try {
   await sleep(400); await snap(g, "03-picker-mobile");
   await g.page.getByRole("dialog").getByRole("button", { name: T.cinema.pick }).first().tap();
   await until(async () => (await cinema())?.film?.id === "reel", "picked");
-  await h.page.getByText(T.cinema.did.select("Eya", T.cinema.reelTitle)).waitFor();
+  await h.page.getByText(T.cinema.did.select("Maram", T.cinema.reelTitle)).waitFor();
   await until(async () => (await controls(h).innerText()).includes(`${T.cinema.picked}: ${T.cinema.reelTitle}`), "host sees the pick");
   pass("the guest picks; the host sees the same film and who picked it");
 
@@ -181,7 +181,7 @@ try {
   await inStep(h, "host"); await inStep(g, "guest");
   note(`both players running ${startedWithin} ms after the shared start instant; screens ${(await gap(h, g)).toFixed(3)} s apart`);
   assert.equal((await video(g)).muted, false, "the guest tapped before, so sound plays");
-  pass("lights, curtains and 'Now showing… Iheb & Eya', then both films start together");
+  pass("lights, curtains and 'Now showing… Iheb & Maram', then both films start together");
 
   // --- steady playback without constant seeking
   await h.page.evaluate(() => (window.__seeks = 0)); await g.page.evaluate(() => (window.__seeks = 0));
@@ -204,7 +204,7 @@ try {
   const l1 = await latency(() => inBar(g, T.cinema.pause).tap(), h, true);
   await inStep(h, "host paused", 4000, 0.3); await inStep(g, "guest paused", 4000, 0.3);
   assert((await gap(h, g)) <= 0.3);
-  await h.page.getByText(T.cinema.did.pause("Eya")).waitFor();
+  await h.page.getByText(T.cinema.did.pause("Maram")).waitFor();
   await snap(h, "08-partner-paused");
   const l2 = await latency(() => inBar(h, T.cinema.play).click(), g, false);
   await sleep(1200); await inStep(h, "host"); await inStep(g, "guest");

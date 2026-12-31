@@ -125,7 +125,7 @@ export function GiftBox({ id, view, role, owner, onClose }: { id: GiftId; view: 
           <Pixel w={16} h={16} className={lid ? "" : css.shake} draw={(c) => drawGift(c, id, lid)} />
           {role === "guest"
             ? <button className={`${css.act} ${css.gold}`} disabled={lid > 0} onClick={() => void open()}>Unwrap</button>
-            : <p>This one is waiting for Eya.</p>}
+            : <p>This one is waiting for Maram.</p>}
           {failed && <p role="alert">It did not open. Check the connection and try again.</p>}
         </>
       ) : (
@@ -166,7 +166,7 @@ export function Journal({ view, role, owner, onClose, go }: { view: View; role: 
           {(count(me.stars) > 0 || count(me.flowers) > 0) && <button className={css.act} onClick={() => go({ kind: "stars" })}>✦ Our constellation · {count(me.stars)} of {STAR_IDS.length}</button>}
           {her && count(her.gifts) > 0 && (
             <>
-              <p>{role === "guest" ? "Your gifts" : "Gifts Eya has opened"}: {count(her.gifts)} of 7</p>
+              <p>{role === "guest" ? "Your gifts" : "Gifts Maram has opened"}: {count(her.gifts)} of 7</p>
               <div className={css.row}>{GIFT_IDS.filter((g) => her.gifts[g]).map((g) => <button key={g} className={css.act} onClick={() => go({ kind: "gift", id: g })}>{view.text.gifts[g]?.title ?? "…"}</button>)}</div>
             </>
           )}

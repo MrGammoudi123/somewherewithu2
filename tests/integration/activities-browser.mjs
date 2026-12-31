@@ -91,7 +91,7 @@ try {
   // The untouched first migration is the whole schema: this release adds no table and no column.
   for (const s of readFileSync("netlify/database/migrations/0000_create_world_tables.sql", "utf8").split("--> statement-breakpoint")) await db.query(s);
   const look = (o, h) => ({ skin: "#f0c39a", hair: "#3b2a2a", hairStyle: h, outfit: o }); // stored before accessories existed
-  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Eya',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
+  await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(17,'host','Iheb',$1,$2,true),(29,'guest','Maram',$3,$4,true)", [hash(codes.host), look("#4f7cd9", "short"), hash(codes.guest), look("#e0709a", "long")]);
   await db.query("insert into presence(player_id,x,y,dir) values(17,440,470,'down'),(29,462,470,'down')");
   await db.query("insert into world_state(key,value) values('existing-progress','{\"tree\":3}')");
   await launch();
@@ -176,15 +176,15 @@ try {
   await btn(h, T.actions.sit).click(); await btn(g, T.actions.sit).tap();
   await until(async () => (await pres("host")).x === CX + 54 && (await pres("guest")).x === CX + 114, "both seated at the table");
   await btn(h, T.cafe.deck, false).click(); await btn(g, T.cafe.deck, false).tap();
-  await g.page.getByPlaceholder(T.cafe.answerPh).fill("Jaweb Eya fictif"); await btn(g, T.cafe.answer).tap();
-  await h.page.getByText(T.cafe.hidden("Eya")).waitFor();
+  await g.page.getByPlaceholder(T.cafe.answerPh).fill("Jaweb Maram fictif"); await btn(g, T.cafe.answer).tap();
+  await h.page.getByText(T.cafe.hidden("Maram")).waitFor();
   const peek = await h.ctx.request.post(base + "/api/world/sync", { data: { ...(await pres("host")), rev: -1 } }).then((r) => r.text());
-  assert(!peek.includes("Jaweb Eya"), "hidden answer must not leave the server");
+  assert(!peek.includes("Jaweb Maram"), "hidden answer must not leave the server");
   await h.page.getByPlaceholder(T.cafe.answerPh).fill("Jaweb Iheb fictif"); await btn(h, T.cafe.answer).click();
-  await h.page.getByText("Jaweb Eya fictif").waitFor(); await g.page.getByText("Jaweb Iheb fictif").waitFor();
+  await h.page.getByText("Jaweb Maram fictif").waitFor(); await g.page.getByText("Jaweb Iheb fictif").waitFor();
   await snap(h, "deck"); await snap(g, "deck-mobile");
   await btn(h, T.cafe.keep).click(); await h.page.getByText(T.cafe.kept).waitFor();
-  assert.equal((await db.query("select author_id,body from journal_entries")).rows[0].body, "Iheb: Jaweb Iheb fictif\nEya: Jaweb Eya fictif");
+  assert.equal((await db.query("select author_id,body from journal_entries")).rows[0].body, "Iheb: Jaweb Iheb fictif\nMaram: Jaweb Maram fictif");
   await h.page.getByRole("button", { name: T.cafe.edit }).click(); await h.page.getByPlaceholder(T.cafe.addPh).fill("So2el fictif?"); await btn(h, T.cafe.add).click();
   await until(async () => (await row("deck")).custom[0] === "So2el fictif?", "custom question");
   // Both press "next" at practically the same moment: exactly one card is turned.

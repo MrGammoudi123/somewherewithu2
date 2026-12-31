@@ -1,7 +1,7 @@
 # M007.4 candidate review
 Open `/rehearsal-preview` (Deploy Previews and explicit review builds only). It runs the real renderer, menus and rules with an in-memory stand-in for the server: no account, no database, nothing saved, no request to the game's API.
 
-- **Panel, left:** *Watch a reaction*, *Play all*, *Eya asks you*, "Eya says yes when you ask" (untick it to see a refusal), places, cinema partner.
+- **Panel, left:** *Watch a reaction*, *Play all*, *Maram asks you*, "Maram says yes when you ask" (untick it to see a refusal), places, cinema partner.
 - **`?duo`:** both screens side by side, independent of each other, on one demo server. Click into a side to control it with the keyboard; on a phone, turn it upright to stack them.
 - **Direct links:** `?react=hug|kiss|hands|dance|flower|comfort|laugh|five`, `?place=island|cafe|garden|home|pier|cinema|midnight`, `&hour=22`.
 

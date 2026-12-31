@@ -125,7 +125,7 @@ await click(guest, guest.page.getByRole("button", { name: "Close" }));
 
 // --- gifts
 r = await api(host, "POST", { type: "gift", id: "teddy" });
-check("host cannot open Eya's gift", r.status === 409 && r.body.code === "herOnly");
+check("host cannot open Maram's gift", r.status === 409 && r.body.code === "herOnly");
 await place(guest, 424, 684, "arrival");
 await click(guest, guest.page.locator('[data-m014-near="teddy"]'));
 await guest.page.screenshot({ path: SHOTS + "/mobile-08-giftbox.png" });
@@ -165,7 +165,7 @@ const clear = await guest.page.evaluate(() => { const d = document.querySelector
 check("island controls never cover the scene", clear);
 await host.page.setViewportSize({ width: 960, height: 600 }); await sleep(1500);
 check("island fits a short desktop window", await host.page.evaluate(() => { const d = document.querySelector('[aria-label="Our island"]'); const c = d.querySelector("canvas").getBoundingClientRect(); return [...d.querySelectorAll("button")].every((x) => { const r = x.getBoundingClientRect(); return r.bottom <= innerHeight && (r.bottom <= c.top + 1 || r.top >= c.bottom - 1); }); }));
-check("island: real partner appears on both screens", await guest.page.getByText("Iheb is here with you.").count() === 1 && await host.page.getByText("Eya is here with you.").count() === 1);
+check("island: real partner appears on both screens", await guest.page.getByText("Iheb is here with you.").count() === 1 && await host.page.getByText("Maram is here with you.").count() === 1);
 await guest.page.screenshot({ path: SHOTS + "/mobile-12-island-table.png" });
 await host.page.screenshot({ path: SHOTS + "/desktop-12-island-table.png" });
 // offline and back

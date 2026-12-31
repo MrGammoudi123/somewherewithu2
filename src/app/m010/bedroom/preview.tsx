@@ -28,7 +28,7 @@ function Screens({ query }: { query: string }) {
         {links.map((l, i) => (
           <section key={i} className="relative min-h-0 min-w-0">
             <Bedroom link={l} embedded />
-            <p className="pointer-events-none absolute left-1/2 top-12 z-10 -translate-x-1/2 bg-[#28204b]/90 px-2 text-xs text-white">{i ? "Iheb’s screen" : "Eya’s screen"}</p>
+            <p className="pointer-events-none absolute left-1/2 top-12 z-10 -translate-x-1/2 bg-[#28204b]/90 px-2 text-xs text-white">{i ? "Iheb’s screen" : "Maram’s screen"}</p>
           </section>
         ))}
       </main>

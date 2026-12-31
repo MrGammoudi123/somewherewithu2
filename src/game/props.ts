@@ -224,7 +224,7 @@ export function makeFacades(scene: Phaser.Scene) {
     pot(c, 78, 108, "#ff9ac0"); pot(c, 40, 108, "#ffffff");
     outline(c, 0, W, H, INK, 200); addTexture(scene, "bld-home", cv);
   }
-  { // Castle transformed into Eya's cozy Bookshop & Stationery Store on Midnight Hill!
+  { // Castle transformed into Maram's cozy Bookshop & Stationery Store on Midnight Hill!
     const W = 72, H = 96, [cv, c] = canvas(W, H);
     const stone = (x: number, y: number, w: number, h: number) => {
       R(c, "#6e5c78", x, y, w, h); R(c, "#a08fa3", x + 1, y, w - 3, h);

@@ -24,7 +24,7 @@ const counter = path.join(import.meta.dirname, "count.cjs");
 await admin.connect(); await admin.query("create schema " + schema); await db.connect();
 for (const q of readFileSync(path.join(dir, "netlify/database/migrations/0000_create_world_tables.sql"), "utf8").split("--> statement-breakpoint")) await db.query(q);
 const look = { skin: "#f0c39a", hair: "#3b2a2a", hairStyle: "short", outfit: "#4f7cd9" };
-await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(1,'host','Iheb',$1,$2,true),(2,'guest','Eya',$3,$2,true)", [hash(codes.host), look, hash(codes.guest)]);
+await db.query("insert into players(id,role,name,invite_hash,appearance,onboarded) values(1,'host','Iheb',$1,$2,true),(2,'guest','Maram',$3,$2,true)", [hash(codes.host), look, hash(codes.guest)]);
 await db.query("insert into presence(player_id,x,y,dir) values(1,470,400,'down'),(2,492,400,'down')");
 const child = spawn(process.execPath, ["--require", counter, "node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
   cwd: dir, env: { ...process.env, SWY_COUNT_FILE: file, DATABASE_URL: url.href, SESSION_SECRET: secret, INVITE_CODE_HOST: codes.host, INVITE_CODE_GUEST: codes.guest, COOKIE_SECURE: "false", NEXT_TELEMETRY_DISABLED: "1" }, stdio: "ignore" });

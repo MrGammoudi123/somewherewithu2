@@ -114,7 +114,7 @@ export class M012Stage {
     const dist = (q: { x: number; y: number }) => Math.hypot(q.x - FLOWER.x, q.y - FLOWER.y);
     const near = !room && dist(me) <= FLOWER_NEAR, mateNear = !!p?.online && !roomAt(p) && dist(p) <= FLOWER_NEAR;
     this.view.nearFlower = near; this.view.mateNearFlower = mateNear;
-    const eya = role === "guest" ? (near ? me : null) : mateNear ? p : null;
+    const maram = role === "guest" ? (near ? me : null) : mateNear ? p : null;
     const iheb = role === "host" ? (near ? me : null) : mateNear ? p : null;
 
     const f = s?.flower, t = f && f.id !== this.skipped ? now - f.at : -1;
@@ -125,7 +125,7 @@ export class M012Stage {
     if (this.solo && !solo) this.solo = 0;
     this.view.moment = shared ? "shared" : solo ? "solo" : "none";
 
-    const opening = !!eya || shared || (solo && role === "guest") || (near && mateNear);
+    const opening = !!maram || shared || (solo && role === "guest") || (near && mateNear);
     this.open += ((opening ? 1 : 0) - this.open) * Math.min(1, dt * 2.2);
     this.flower.setVisible(!room).setTexture(`m12-flower-${Math.round(this.open * (FLOWER_FRAMES - 1))}`);
     this.flower.x = FLOWER.x + (calm ? 0 : Math.round(Math.sin(time / 900) * 0.6));

@@ -70,7 +70,7 @@ try {
   await admin.connect(); await admin.query("create schema " + schema); made = true; await db.connect();
   for (const q of readFileSync("netlify/database/migrations/0000_create_world_tables.sql", "utf8").split("--> statement-breakpoint")) await db.query(q);
   child = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
-    env: { ...process.env, DATABASE_URL: url.href, SESSION_SECRET: randomBytes(32).toString("hex"), INVITE_CODE_HOST: codes.host, INVITE_CODE_GUEST: codes.guest, PLAYER_HOST_NAME: "Iheb", PLAYER_GUEST_NAME: "Eya", COOKIE_SECURE: "false", MIDNIGHT_REHEARSAL: "true", SWY_M012_PRIVATE_LINES: JSON.stringify(lines), NEXT_TELEMETRY_DISABLED: "1" }, stdio: "ignore" });
+    env: { ...process.env, DATABASE_URL: url.href, SESSION_SECRET: randomBytes(32).toString("hex"), INVITE_CODE_HOST: codes.host, INVITE_CODE_GUEST: codes.guest, PLAYER_HOST_NAME: "Iheb", PLAYER_GUEST_NAME: "Maram", COOKIE_SECURE: "false", MIDNIGHT_REHEARSAL: "true", SWY_M012_PRIVATE_LINES: JSON.stringify(lines), NEXT_TELEMETRY_DISABLED: "1" }, stdio: "ignore" });
   await until(async () => (await fetch(base + "/api/health")).ok, "server start");
   browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
   let h, g;
@@ -108,7 +108,7 @@ try {
   let giftId;
   await step("gift: prepared while the other is offline, with a private note", async () => {
     await at(h, CX + 152, 176, "cafe-in");
-    await press(h, "Prepare for Eya");
+    await press(h, "Prepare for Maram");
     await h.page.locator("textarea").fill("synthetic note for the test");
     await snap(h, "gift-prepare");
     await press(h, "Leave it on the table");
@@ -128,7 +128,7 @@ try {
     assert.equal((await api(g, "/api/world/m012", { type: "collect", id: giftId })).body.event, "duplicate");
     await press(g, "Thank you", true);
     await until(async () => (await state()).gifts[0].thanked, "thanked");
-    await at(h, HX + 218, 166, "home-in"); await see(h, "Eya said thank you"); await snap(h, "gift-thanked");
+    await at(h, HX + 218, 166, "home-in"); await see(h, "Maram said thank you"); await snap(h, "gift-thanked");
   });
 
   await step("gift: simultaneous gifting keeps both", async () => {
@@ -244,7 +244,7 @@ try {
 
   await step("offline: a lost connection leaves the gift intact and a retry applies once", async () => {
     await at(h, CX + 152, 176, "cafe-in");
-    await press(h, /Prepare for Eya|Serve Eya together/); await h.ctx.setOffline(true); await press(h, "Leave it on the table"); await see(h, "No connection");
+    await press(h, /Prepare for Maram|Serve Maram together/); await h.ctx.setOffline(true); await press(h, "Leave it on the table"); await see(h, "No connection");
     const before = (await state()).gifts.length;
     await h.ctx.setOffline(false); await sleep(2000); await press(h, "Leave it on the table");
     await until(async () => (await state()).gifts.length === before + 1, "applied once");

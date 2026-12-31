@@ -28,7 +28,7 @@ Branch `feature/m007-3-midnight-cinema`, created from `main` at `d33ec4e` (merge
 |---|---|
 | A1 | "Enter Cinema" at the island door (E or tap); leaving returns to the door and does not change the partner's playback |
 | A2 | Screen, curtains, red velvet seats (two adjacent), popcorn, warm floor lights, exit; screen visible and not covered by controls at 1100×720 and 390×844 |
-| A3 | Start: lights dim, curtains open, "Now showing… Iheb & Eya", then both players start the film |
+| A3 | Start: lights dim, curtains open, "Now showing… Iheb & Maram", then both players start the film |
 | A4 | Both sit side by side facing the screen; walking, chat, reactions and couple actions still work |
 | B1 | Same film, same play/pause state, positions within 0.5 s during steady playback |
 | B2 | Play, pause and seek from either side reach the other within 2 s |

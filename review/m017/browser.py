@@ -52,7 +52,7 @@ def run():
       p.wait_for_timeout(1500)
       assert read(p)[6]=="host"
       p.screenshot(path=out/f"{w}-hug.png")
-      pick(p,"Eya");pick(p,"Carry");check(p,"Carry")
+      pick(p,"Maram");pick(p,"Carry");check(p,"Carry")
       p.wait_for_timeout(1500)
       p.screenshot(path=out/f"{w}-carry.png")
       if w==390:
@@ -67,7 +67,7 @@ def run():
         assert read(p)[6]=="host"
         pick(p,"Solo");p.wait_for_selector("#compare:visible")
         p.wait_for_timeout(1400);p.click("#tools")
-        assert not p.locator("#actions").get_by_text("Eya",exact=True).count()
+        assert not p.locator("#actions").get_by_text("Maram",exact=True).count()
         pick(p,"Hug");check(p,"Hug")
         p.screenshot(path=out/"solo.png")
       pick(p,"Follow");check(p,"Follow");p.wait_for_timeout(650)

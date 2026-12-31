@@ -1,4 +1,4 @@
-# M007.5 — Maktabet Eya (review candidate)
+# M007.5 — Maktabet Maram (review candidate)
 A walkable castle bookshop with animated NPCs, shelf picking, gift wrapping, order drop-off, cashier
 change, fictional DT balance, decor upgrades and Biscuit the cat. Existing gallery memories remain.
 The direct Arena demo was adapted to the existing Netlify Deploy Preview-only route: production root
@@ -7,7 +7,7 @@ The original Netlify database adapter, dependency manifest, migrations, CI, lock
 are retained. No live data was accessed or migrated. Production release requires owner's approval.
 
 ## Review
-On the deploy preview, open /rehearsal-preview?place=gallery. Start as Eya, move to stationery,
+On the deploy preview, open /rehearsal-preview?place=gallery. Start as Maram, move to stationery,
 welcome Sami, select his order (Fountain Pen), wrap at the wrapping table, then take it to the
 counter. The simulated Iheb handles checkout. Select Iheb or Duo to test the cashier.
 Preview is local simulated state; no production database.

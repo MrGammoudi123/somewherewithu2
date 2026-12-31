@@ -98,7 +98,7 @@ describe("M008 bookshop rules, economy & NPC lifecycle", () => {
     }
   });
 
-  it("plays a full cooperative Eya -> Iheb order lifecycle and unlocks an upgrade", () => {
+  it("plays a full cooperative Maram -> Iheb order lifecycle and unlocks an upgrade", () => {
     const t0 = 1_700_000_000_000;
     const state = emptyBookshop(t0);
     expect(state.customers.length).toBe(1);
@@ -110,21 +110,21 @@ describe("M008 bookshop rules, economy & NPC lifecycle", () => {
     const vis = npcVisual(c, t0 + 10_500);
     expect(inGallery(vis)).toBe(true);
 
-    // Eya welcomes customer
+    // Maram welcomes customer
     expect(applyBookshop(state, { type: "welcome", customerId: c.id }, { role: "guest", now: t0 + 11_000 }).ok).toBe(true);
     expect(c.welcomed).toBe(true);
 
-    // Eya picks up requested item(s)
+    // Maram picks up requested item(s)
     for (const item of c.items) {
       expect(applyBookshop(state, { type: "pick", item }, { role: "guest", now: t0 + 12_000 }).ok).toBe(true);
     }
     expect(state.hands.guest?.items).toEqual(c.items);
 
-    // Eya wraps at desk if requested
+    // Maram wraps at desk if requested
     expect(applyBookshop(state, { type: "wrap", bow: "rose" }, { role: "guest", now: t0 + 13_000 }).ok).toBe(true);
     expect(state.hands.guest?.wrapped).toBe(true);
 
-    // Eya drops parcel on counter for Iheb
+    // Maram drops parcel on counter for Iheb
     expect(applyBookshop(state, { type: "serve", customerId: c.id }, { role: "guest", now: t0 + 14_000 }).ok).toBe(true);
     expect(c.phase).toBe("at_register");
     expect(state.hands.guest).toBeNull();
@@ -164,11 +164,11 @@ describe("M008 bookshop rules, economy & NPC lifecycle", () => {
     const bad = applyBookshop(state, { type: "serve", customerId: c.id }, { role: "guest", now: t0 + 10_600 });
     expect(bad.ok).toBe(false);
 
-    // Clear hand and verify AI Eya welcomes waiting customer
+    // Clear hand and verify AI Maram welcomes waiting customer
     applyBookshop(state, { type: "drop_hand" }, { role: "guest", now: t0 + 10_700 });
-    const eyaGoal = aiBookshopGoal(state, "guest", t0 + 10_800);
-    expect(eyaGoal?.action?.type).toBe("welcome");
-    expect(inGallery(eyaGoal!.target)).toBe(true);
+    const maramGoal = aiBookshopGoal(state, "guest", t0 + 10_800);
+    expect(maramGoal?.action?.type).toBe("welcome");
+    expect(inGallery(maramGoal!.target)).toBe(true);
 
     // AI Iheb always stays near the brass register
     const ihebGoal = aiBookshopGoal(state, "host", t0 + 10_800);
@@ -176,7 +176,7 @@ describe("M008 bookshop rules, economy & NPC lifecycle", () => {
     expect(galleryCollides(ihebGoal!.target)).toBe(false);
   });
 
-  it("pets Biscuit the shop cat and records opening Eya's keepsake letter", () => {
+  it("pets Biscuit the shop cat and records opening Maram's keepsake letter", () => {
     const t0 = 1_700_000_000_000;
     const state = emptyBookshop(t0);
     expect(applyBookshop(state, { type: "pet_cat" }, { role: "guest", now: t0 + 500 }).ok).toBe(true);

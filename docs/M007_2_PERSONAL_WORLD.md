@@ -36,7 +36,7 @@ $env:DATABASE_URL = "postgresql://LOCAL_USER:LOCAL_PASSWORD@127.0.0.1:5432/swy_r
 $env:SESSION_SECRET = node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 $env:INVITE_CODE_HOST = node -e "console.log(require('crypto').randomBytes(8).toString('hex'))"
 $env:INVITE_CODE_GUEST = node -e "console.log(require('crypto').randomBytes(8).toString('hex'))"
-$env:PLAYER_HOST_NAME = "Iheb"; $env:PLAYER_GUEST_NAME = "Eya"
+$env:PLAYER_HOST_NAME = "Iheb"; $env:PLAYER_GUEST_NAME = "Maram"
 $env:COOKIE_SECURE = "false"
 $env:MIDNIGHT_REHEARSAL = "true"        # 60-second finale rehearsal; "false" for the real clock
 npx drizzle-kit push --dialect=postgresql --schema=./src/db/schema.ts --url "$env:DATABASE_URL"   # new empty DB only

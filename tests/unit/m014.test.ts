@@ -64,7 +64,7 @@ describe("M014 progress", () => {
     expect(Object.keys(p.flowers)).toHaveLength(7);
     expect(Object.keys(p.gifts)).toHaveLength(7);
   });
-  it("lets only Eya unwrap, never blocks the host's own discoveries, and shares the island", () => {
+  it("lets only Maram unwrap, never blocks the host's own discoveries, and shares the island", () => {
     expect(run(emptyProgress(), { type: "gift", id: "teddy" }, "host")).toEqual({ ok: false, code: "herOnly" });
     let host = emptyProgress();
     for (const id of FLOWER_IDS) host = must(host, { type: "flower", id }, "host");

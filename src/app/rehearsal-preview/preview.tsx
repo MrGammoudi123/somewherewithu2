@@ -43,7 +43,7 @@ const noChange = () => () => {};
 const readQuery = () => location.search;
 const B = "min-h-8 bg-[#574580] px-2 py-1 hover:bg-[#6b57a0]";
 
-/** Both screens at once: one shared demo server in this page, one frame for Eya and one for Iheb. */
+/** Both screens at once: one shared demo server in this page, one frame for Maram and one for Iheb. */
 function SideBySide({ place, extra }: { place: Place; extra: string }) {
   const [ready] = useState(() => { (window as DemoWindow).__swyDemo = new DemoServer(true); return true; });
   return (
@@ -104,7 +104,7 @@ function ReviewPanel({ place, role }: { place: Place; role: "host" | "guest" }) 
       </div>
       <p className="mt-2 font-bold text-[#ffd27a]">{d.playAs}</p>
       <div className="mt-1 flex flex-wrap gap-1">
-        <a className={`${B} grid place-items-center ${role === "guest" ? "bg-[#e0668f] font-bold" : ""}`} href={`?as=guest&place=${place}${night(place)}`}>{d.eyaBtn}</a>
+        <a className={`${B} grid place-items-center ${role === "guest" ? "bg-[#e0668f] font-bold" : ""}`} href={`?as=guest&place=${place}${night(place)}`}>{d.maramBtn}</a>
         <a className={`${B} grid place-items-center ${role === "host" ? "bg-[#3f86b8] font-bold" : ""}`} href={`?as=host&place=${place}${night(place)}`}>{d.ihebBtn}</a>
         <a className={`${B} grid w-full place-items-center bg-[#a83f68] font-bold`} href={`?duo&place=${place}${night(place)}`}>{d.duoBtn}</a>
       </div>
@@ -172,7 +172,7 @@ export default function RehearsalPreview() {
   if (search === null) return null;
   if (q.has("duo")) return <SideBySide place={place} extra={q.has("probe") ? "&probe" : ""} />;
 
-  // Default directly to Eya (Owner) inside the live Bookshop & Stationery Store!
+  // Default directly to Maram (Owner) inside the live Bookshop & Stationery Store!
   const role = q.get("as") === "host" ? ("host" as const) : ("guest" as const);
   const mate = role === "host" ? ("guest" as const) : ("host" as const);
   // Review shortcut: ?at=x,y stands you at an exact spot (M014 discoveries are small places).

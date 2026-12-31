@@ -3,7 +3,7 @@
  *
  * Conventions: 3 = ع, 7 = ح, 9 = ق, 5 = خ. Short spoken sentences; French words stay
  * French when that is how people actually say them. System text is neutral and never
- * speaks as if it were Iheb or Eya. Player names and player-written text are never changed.
+ * speaks as if it were Iheb or Maram. Player names and player-written text are never changed.
  *
  * Keep the syntax erasable (no enums): the Node browser tests import this file directly.
  */
@@ -61,7 +61,7 @@ export const T = {
     home: { name: "Home", blurb: "Beb azra9, w dhaw dima mech3oul." },
     hill: { name: "Midnight Hill", blurb: "Houni 3am youfa, w wa7ed jdid yabda." },
     pier: { name: "Pier", blurb: "El b7ar 9oddemek, w en njoum fou9ek." },
-    gallery: { name: "Eya's Bookshop", blurb: "Maktabet Eya — ktob, wara9, w barcha 7obb." },
+    gallery: { name: "Maram's Bookshop", blurb: "Maktabet Maram — ktob, wara9, w barcha 7obb." },
     "cafe-in": { name: "Midnight Café", blurb: "Ri7et 9ahwa w 3jina s5ouna." },
     "home-in": { name: "Home", blurb: "Na77i sabbatek, enti fi darek." },
     "cinema-in": { name: "Cinema", blurb: "Ri7et popcorn, w dhaw 5afif." },
@@ -237,7 +237,7 @@ export const T = {
     controls: "Maktabet el 9asr",
     title: "Dhekreyetna",
     locked: "Msakkra 7atta l noss el lil — el mefta7 yestanna.",
-    enter: "Enter Eya's Bookshop",
+    enter: "Enter Maram's Bookshop",
     exit: "Exit to Midnight Hill",
     walk: "9arreb l cadre, wala o5rej mn el 9aws.",
     own: "El cadre yet7all 3andek enti barka.",
@@ -467,9 +467,9 @@ export const T = {
     midnightSoon: "9rib noss el lil — etl3ou lel koudya!",
   },
 
-  /** M008 — Eya's Bookshop & Stationery Store (English system UI, Tunisian Arabizi story & dialogue). */
+  /** M008 — Maram's Bookshop & Stationery Store (English system UI, Tunisian Arabizi story & dialogue). */
   bookshop: {
-    title: "Maktabet Eya",
+    title: "Maktabet Maram",
     levelBadge: (lv: number) => `Lv ${lv}`,
     servedLabel: (n: number) => `${n} served`,
     open: "Open",
@@ -523,14 +523,14 @@ export const T = {
     ownedBadge: "Unlocked",
     noFunds: "Keep serving orders to earn more dinars.",
     boughtToast: (name: string) => `Unlocked ${name}!`,
-    noteOpen: "Read Eya's letter",
-    noteTitle: "Ila Eya · Surprise",
+    noteOpen: "Read Maram's letter",
+    noteTitle: "Ila Maram · Surprise",
     noteSign: "— Dima m3ak, Iheb ❤️",
     noteLines: [
-      "Ya Eya,",
-      "Ba3d noss el lil, el 9asr hedha walla mte3ek: maktba dafya, ri7et ktob jdod, wara9 mizyén, w Biscuit el qattous elli yor9od fel zouya.",
-      "Enti ta3ti el 7obb l kol client w tghallfilhom b idik, w ena wra el caisse n3edd el flous w n9ollek ya3tik essaha kol dqiqa.",
-      "Hatta fel jeu, a7la 7aja fi 7yeti hiya enni nbni m3ak blasa sghira lina lethnin. Kol 3am w enti far7ti. ❤️",
+      "Ya Maram,",
+      "El blasa hedhi 3maltha bech tal9ay fiha chweya ra7et bel w far7a.",
+      "N7eb nebdew saf7a jdida, b sra7a w i7tiram, w na5liw el wa9t ya3mel elli fih el 5ir.",
+      "Kol 3am w enti 7ayya b5ir. N7ebek w netmannalek sna behya. ❤️",
     ],
     noteClose: "Keep close",
     shelfNames: {
@@ -557,11 +557,11 @@ export const T = {
       tipNote: "Wrap for bonus tip",
     },
     demo: {
-      badge: "Demo · Eya & Iheb",
+      badge: "Demo · Maram & Iheb",
       shortBadge: "Demo",
       duoShort: "Duo",
       playAs: "Play as",
-      eyaBtn: "Eya (Owner)",
+      maramBtn: "Maram (Owner)",
       ihebBtn: "Iheb (Cashier)",
       duoBtn: "Two players side by side",
       inviteGuest: "Spawn customer",

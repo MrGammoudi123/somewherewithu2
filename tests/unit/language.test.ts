@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { T } from "@/i18n/tn";
 import { ZONE_IDS } from "@/lib/world";
 
-const flatten = (v: unknown): string[] => (typeof v === "string" ? [v] : typeof v === "function" ? [String((v as (...a: unknown[]) => unknown)("Eya", "guest"))] : v && typeof v === "object" ? Object.values(v).flatMap(flatten) : []);
+const flatten = (v: unknown): string[] => (typeof v === "string" ? [v] : typeof v === "function" ? [String((v as (...a: unknown[]) => unknown)("Maram", "guest"))] : v && typeof v === "object" ? Object.values(v).flatMap(flatten) : []);
 const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => { const p = path.join(dir, f); return statSync(p).isDirectory() ? files(p) : [p]; });
 
 describe("Tunisian strings", () => {

@@ -7,7 +7,7 @@
 
 # Changelog
 
-## M014 — A Night Made For Eya (candidate, not released)
+## M014 — A Night Made For Maram (candidate, not released)
 
 - Added: sky anticipation in the last ten minutes; stars, names, heart, petals and reflections over the existing finale.
 - Added: guide butterfly, seven-flower garden, constellation, seven gifts, a private island reached by boat, dated letters and wishes.

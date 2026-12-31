@@ -68,7 +68,7 @@ export class GameBridge {
   sheet = 0;
   hud: HudState = { action: null, near: false, sitting: false, bothSitting: false, linked: false, playing: null, canSit: false, star: 0 };
 
-  /** Eya's Bookshop & Stationery Store: shared live shop state. */
+  /** Maram's Bookshop & Stationery Store: shared live shop state. */
   readonly bookshop = new BookshopLink();
   /** Midnight Cinema: the shared screen, and what the scene knows about it. */
   readonly cinema = new CinemaLink();

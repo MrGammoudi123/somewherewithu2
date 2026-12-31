@@ -6,7 +6,7 @@ export default function Page() {
   if (process.env.SWY_REVIEW_BUILD !== "true") notFound();
   const home = "/rehearsal-preview?as=guest&place=home&hour=22";
   const links: [string, string, string][] = [
-    ["/m010/bedroom?duo", "Bedroom · both screens", "Play Eya and Iheb side by side. Ask on one screen, accept on the other."],
+    ["/m010/bedroom?duo", "Bedroom · both screens", "Play Maram and Iheb side by side. Ask on one screen, accept on the other."],
     ["/m010/bedroom?as=guest", "Bedroom · with a simulated partner", "Iheb accepts what you ask, and can ask you too."],
     [home, "Inside the world", "Walk to the bed in Darna and use the button at the top right."],
     ["/m010/compare", "Before / after", "The same island with M010 off and on, plus measured numbers."],
